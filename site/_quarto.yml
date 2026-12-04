@@ -6,6 +6,7 @@ project:
     - sponsors.qmd
     - brands.qmd
     - clubs.qmd
+    - opportunities.qmd
     - attention.qmd
     - methods.qmd
 
@@ -28,6 +29,8 @@ website:
         text: Brands
       - href: clubs.qmd
         text: Clubs
+      - href: opportunities.qmd
+        text: Opportunities
       - href: attention.qmd
         text: Attention
       - href: methods.qmd
@@ -63,6 +66,7 @@ format:
           <script src="assets/theme.js"></script>
     resources:
       - assets/
+      - data/
 
 execute:
   echo: false

@@ -146,7 +146,7 @@ a { text-underline-offset: 3px; }
 .profile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; box-shadow: var(--shadow); }
 .profile-name { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); }
 .profile-head { margin-bottom: 1rem; }
-.pp-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.pp-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
 .pp { border: 1px solid var(--line); border-radius: 10px; padding: .8rem .9rem; background: var(--surface-2); }
 .pp-asset { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); font-weight: 600; }
 .pp-brand { font-weight: 650; color: var(--ink); margin: .15rem 0; }
@@ -157,4 +157,5 @@ a { text-underline-offset: 3px; }
 .gap-list { padding-left: 1.1rem; margin: .4rem 0 0; }
 .gap-list li { margin-bottom: .45rem; }
 .gap-list .dir-cat { display: inline; }
+@media (max-width: 860px) { .pp-row { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 576px) { .pp-row { grid-template-columns: 1fr; } }

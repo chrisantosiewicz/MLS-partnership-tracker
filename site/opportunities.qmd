@@ -1,0 +1,158 @@
+---
+title: "Opportunities"
+subtitle: "Which assets are still for sale, which categories each club hasn't sold, and what public sources say those assets are worth"
+description: "Open sponsorship inventory, category whitespace and a sourced rate card for MLS clubs."
+---
+
+```{python}
+#| include: false
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path.cwd()))
+sys.path.insert(0, str(Path.cwd().parent / "python"))
+import charts
+import export_tableau
+from charts import raw_html
+
+k = charts.query("""
+    SELECT
+        (SELECT COUNT(*) FROM mart_whitespace_opportunities)                         AS open_pairs,
+        (SELECT COUNT(*) FROM mart_whitespace_opportunities
+         WHERE pair_confidence = 'no unclear partners')                              AS clear_pairs,
+        (SELECT COUNT(*) FROM stg_roster_sources WHERE coverage = 'partner_page')   AS covered,
+        (SELECT COUNT(*) FROM stg_official_partners)                                 AS roster_rows,
+        (SELECT COUNT(*) FROM mart_open_inventory
+         WHERE status = 'unsold' AND club_can_sell)                                 AS club_unsold,
+        (SELECT COUNT(*) FROM mart_asset_inventory
+         WHERE asset_id = 'back_of_kit' AND status = 'unknown')                     AS back_unknown,
+        (SELECT COUNT(*) FROM mart_rate_card)                                        AS figures,
+        (SELECT COUNT(*) FROM mart_rate_card WHERE basis = 'reported')              AS reported
+""").iloc[0]
+top = charts.query("""
+    SELECT short_name, category_name, opportunity_score, clubs_with_partner, clubs_covered
+    FROM mart_whitespace_opportunities ORDER BY opportunity_score DESC LIMIT 1
+""")
+```
+
+```{python}
+#| output: asis
+print(raw_html(charts.kpi_row([
+    (f"{int(k.open_pairs)}", "Open club-category pairs",
+     f"{int(k.clear_pairs)} with no unclear partner names"),
+    (f"{int(k.covered)}/30", "Clubs with a full partner list", f"{int(k.roster_rows):,} partners read"),
+    (f"{int(k.club_unsold)}", "Assets confirmed unsold", "and the club's to sell"),
+    (f"{int(k.figures)}", "Published dollar figures", f"{int(k.reported)} reported deals, the rest estimates"),
+])))
+```
+
+This page turns the dataset into a prospecting list. It answers two
+questions a partnerships team asks: *what do we still have to sell, and to
+which kinds of brands?* and, from the other side, *where can a brand in
+category X still get in?* Every number links back to a source, and none of
+the dollar figures is what a club was paid.
+
+## What is still for sale?
+
+```{python}
+#| output: asis
+print(raw_html(charts.card(charts.inventory_status(), "inventory",
+                           "No asset status recorded yet.")))
+```
+
+```{python}
+#| output: asis
+print(f"The back-of-kit patch is new: MLS clubs could sell it from the 2026 All-Star break. "
+      f"The other {int(k.back_unknown)} clubs' patches are unknown, not unsold: a patch can "
+      "appear on the shirt before any press release.\n")
+```
+
+### Confirmed unsold, with a benchmark
+
+```{python}
+#| output: asis
+print(raw_html(charts.open_inventory_table() or "<p>No asset is confirmed unsold.</p>"))
+```
+
+The benchmark is a range from public sources, chosen in this order: the
+club's own SponsorUnited price tier when the club is named in one, else the
+league-wide estimate for that asset, else the range of reported MLS deals.
+It is a starting point for a conversation, not a price.
+
+## Which categories are open?
+
+A club "has" a category when its own partner page lists at least one
+club-level partner in it, or it has a kit or stadium deal there. Brands on
+MLS's league-wide partner list don't count, because they appear on club pages
+through the league's deal, not the club's.
+
+```{python}
+#| output: asis
+print(raw_html(charts.card(charts.category_penetration(), "penetration",
+                           "No partner roster loaded yet.")))
+```
+
+Read it two ways. **A low bar is a league-wide opening:** a brand in that
+category faces few rivals at any club. **A high bar is proven demand:** most
+clubs have sold the category, so the few that haven't are the obvious next
+call.
+
+## Where should a club, or a brand, call first?
+
+```{python}
+#| output: asis
+if len(top):
+    t = top.iloc[0]
+    print(f"The top-ranked open pair is **{t.short_name} × {t.category_name}**: "
+          f"{int(t.clubs_with_partner)} of {int(t.clubs_covered)} clubs with a full partner list "
+          f"have a partner in the category, {t.short_name} has none we could find, and it plays "
+          f"in one of the largest metros.\n")
+print(raw_html(charts.whitespace_table() or "<p>No open pairs.</p>"))
+```
+
+**How the score works.** Score = 0.6 × demand + 0.4 × market size, on a
+0 to 100 scale. Demand is the share of clubs with a full partner list that have
+a partner in the category. Market size is the club's rank by metro population
+(Census Bureau and Statistics Canada, 2025), where 1.0 is the largest. Demand
+gets more weight because it is observed for that exact category; population is
+a coarse stand-in for what a sponsor can reach. The weights are a judgment
+call, which is why both inputs sit in the downloadable table.
+
+**Check before calling.** "Check unclear partner names first" means the
+club lists partners we couldn't place in a category (unclear logo text,
+small local firms). One of them could fill the gap. The list shows the 40
+highest scores; the full list is in the CSV below.
+
+## What are these assets worth?
+
+Every public dollar figure we found for an MLS sponsorship asset. **Reported**
+is a deal value from the press, usually from unnamed sources. **Estimate** is
+an analyst's projection, not a deal. Clubs and brands almost never confirm
+either.
+
+```{python}
+#| output: asis
+print(raw_html(charts.rate_card_table() or "<p>No figures yet.</p>"))
+```
+
+## Interactive dashboard
+
+```{python}
+#| output: asis
+print(raw_html(charts.tableau_embed()))
+```
+
+## Download the data
+
+Rebuilt every morning with the rest of the site. These are the files the
+Tableau dashboard reads.
+
+```{python}
+#| output: asis
+items = "".join(f"<li><a href='data/{e.name}.csv'><code>{e.name}.csv</code></a>: {e.grain}</li>"
+                for e in export_tableau.EXPORTS)
+print(raw_html(f"<ul>{items}</ul>"))
+```
+
+Pageviews and metro population are proxies for attention and reach, never
+sponsor value. See [Methods](methods.qmd).

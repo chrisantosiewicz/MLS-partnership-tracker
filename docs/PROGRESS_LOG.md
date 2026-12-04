@@ -2,6 +2,18 @@
 
 One entry per week. Newest at the top. This file plus [`SKILL_TRACKER.md`](SKILL_TRACKER.md) and [`../CHANGELOG.md`](../CHANGELOG.md) are the project's memory between sessions, so keep them up to date. Standing decisions live in [`DECISIONS.md`](DECISIONS.md); the research queue lives in [`../data/TO_VERIFY.md`](../data/TO_VERIFY.md). Finished weeks move to [`_archive/`](_archive/) (routine in [`CONTEXT.md`](CONTEXT.md)).
 
+## Dec 4, 2026: audit plan phases 0 to 5 (built by Claude)
+
+Chris asked for a full audit and a plan that answers a business question
+(audit doc in the Claude project), then: "do everything up to the Power BI
+walkthrough." Built in one PR: back-of-kit asset and inventory, official
+partner roster (25 clubs), markets and population, whitespace and rate-card
+marts, the Opportunities page, and the Tableau CSV feed. See `CHANGELOG.md`.
+
+**Chris's next steps:** review the PR; walkthrough section 14; build the
+Tableau dashboard (`TABLEAU_GUIDE.md`, about 6 h); then the Power BI rebuild
+walkthrough; then the memo and 8-slide deck (phase 6).
+
 ## Week 1: Oct 26 to Nov 1, 2026 (Foundations)
 
 **Change of plan (Oct 26):** Chris asked Claude to build the whole foundation now and teach it afterward ("walk through the stuff with me and educate in hindsight"). The original plan is kept in [`_archive/week1-plan.md`](_archive/week1-plan.md). The teaching plan is [`WALKTHROUGH.md`](WALKTHROUGH.md).
