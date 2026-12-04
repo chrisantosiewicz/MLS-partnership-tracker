@@ -93,6 +93,47 @@ ended) or `none` (NE, POR, STL, TOR, VAN publish no list; not collected yet).
 Analysis that calls a category "open" at a club uses only `partner_page`
 clubs.
 
+## `markets.csv`: each club's market and stadium
+
+One row per club (30). `census_area` is the exact name the population source
+uses: the Census Bureau metropolitan statistical area name plus " Metro Area"
+for US clubs, the Statistics Canada census metropolitan area (CMA) name for
+Montréal, Toronto and Vancouver. Two clubs share a metro in Los Angeles (LA,
+LAFC) and New York (NYC, RBNY), so join population on `census_area`.
+
+| Column | Meaning |
+|--------|---------|
+| `market_name` | Plain-English market name for the page |
+| `census_area` | Must match the source exactly, or `python/markets.py` stops with an error |
+| `stadium_name`, `stadium_capacity` | Home stadium and its MLS capacity (NFL stadiums: the MLS configuration) |
+| `capacity_source_url` | Where the capacity came from (Wikipedia's list of MLS stadiums) |
+
+Population and income are not typed here: `python/markets.py` fetches them
+into `raw/market_population.csv` (below). No club valuations: the only
+complete public list (Sportico) is paywalled.
+
+## `rate_card.csv` and `rate_card_tiers.csv`: what assets are worth
+
+Every public dollar figure for an MLS sponsorship asset, one row each, and
+which clubs a source puts in each price tier.
+
+| Column | Meaning |
+|--------|---------|
+| `scope` | `deal` (one club's deal), `club_tier` (a price band for a named group of clubs), `league_average`, `league_new_deals` (average of deals signed that year), `league_range` |
+| `basis` | `reported`: a deal value from the press, usually from unnamed sources. `estimate`: an analyst's projection (e.g. SponsorUnited). Neither is what a club was paid |
+| `low_usd_per_year`, `high_usd_per_year` | The figure per year. Equal for a point value; `high` empty for "more than $X" |
+| `total_value_usd`, `term_years` | Deal rows: the reported total and length. Per year = total / term, a straight line; real deals often escalate |
+| `value_note` | The source's own words, in quotes |
+| `publisher`, `cited_source` | Who published the page, and who they credit (e.g. Front Office Sports, citing Sportico) |
+
+Rules:
+1. Copy the number exactly as published, with its words in `value_note`.
+   "Nearly $100M" stays "nearly" and goes in `notes`.
+2. A `deal` row also needs `reported_value_note` and
+   `reported_value_source_url` on the matching row of `partnerships.csv`
+   (`tests/test_rate_card_matches_partnerships.sql`).
+3. The page shows `basis` and the source next to every figure.
+
 ## `brands.csv`
 
 | Column | Meaning |
@@ -141,3 +182,10 @@ why in `CHANGELOG.md`.
 |------|-----------|-------|
 | `pageviews.parquet` | `python/wiki_pageviews.py` | article x UTC day |
 | `matches.parquet` | `python/asa_matches.py` | MLS match |
+| `market_population.csv` | `python/markets.py` (yearly, `.github/workflows/markets.yml`) | metro area |
+
+`market_population.csv` holds July 1 population for each `census_area`: US
+Census Bureau Vintage 2025 metro estimates and Statistics Canada table
+17-10-0148-01 (credit: "Source: Statistics Canada"). Median household
+income (ACS 1-year, table B19013) is filled only when the `CENSUS_API_KEY`
+repository secret is set.

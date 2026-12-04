@@ -58,3 +58,16 @@ and the CSV change is in `../CHANGELOG.md`.
   out (checked Nov 25).
 - Change some `first_observed` rows to `announced`, with real start seasons
   (needed for as-of history before 2026).
+
+## Phase 2-4 (Dec 4)
+- Uncategorised roster brands (148): most open whitespace pairs sit at a club
+  with some, so they're flagged "check unclear partners first". Categorising
+  the ones at the top-ranked clubs (NYC, LAFC, RBNY, LA, HOU) would turn
+  those pairs into confirmed gaps or remove them.
+- SportsPro (Feb 19 2026) quotes SponsorUnited: new venue naming deals in
+  2025 "exceeded US$14 million per year". Average or single deal? The
+  SponsorUnited report would say.
+- SponsorUnited back-of-kit tiers 3-5 don't name their clubs. If a club is
+  named in a later report, add it to `rate_card_tiers.csv`.
+- Sportico's back-of-kit article: publication date not shown on the page
+  read; fill `published_date` in `rate_card.csv`.

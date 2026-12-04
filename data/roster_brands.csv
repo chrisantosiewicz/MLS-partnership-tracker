@@ -99,7 +99,7 @@ bda_sports,BDA Sports,professional_services,,,false,
 beam,Beam,alcohol,,,false,
 bearded_iris_brewing,Bearded Iris Brewing,alcohol,,,false,
 beddy_s,Beddy's,real_estate_construction,,,false,
-beehive_meals,Beehive Meals,,,,false,Not categorised: name unclear from the logo or no reliable description found
+beehive_meals,Beehive Meals,food_restaurant,,,false,Category from the name alone (it says what the business is); not otherwise checked
 bell_bank,Bell Bank,banking_financial,,,false,
 berkeley_college,Berkeley College,education_government,,,false,
 best_crowd_management,BEST Crowd Management,professional_services,,,false,
@@ -371,12 +371,12 @@ gray_line,Gray Line,travel_hospitality,,,false,
 grease_monkey,Grease Monkey,automotive,,,false,
 great_clips,Great Clips,consumer_goods,,,false,
 great_railing,Great Railing,,,,false,Not categorised: name unclear from the logo or no reliable description found
-greek_moving,Greek Moving,,,,false,Not categorised: name unclear from the logo or no reliable description found
-greenfield_meat,Greenfield Meat,,,,false,Not categorised: name unclear from the logo or no reliable description found
+greek_moving,Greek Moving,logistics_industrial,,,false,Category from the name alone (it says what the business is); not otherwise checked
+greenfield_meat,Greenfield Meat,food_restaurant,,,false,Category from the name alone (it says what the business is); not otherwise checked
 greif,Greif,logistics_industrial,,,false,
 groupe_menard,Groupe Ménard,real_estate_construction,,,false,
 guidehouse,Guidehouse,professional_services,guidehouse,,false,
-guildford_hall_brewery,Guildford Hall Brewery,,,,false,Not categorised: name unclear from the logo or no reliable description found
+guildford_hall_brewery,Guildford Hall Brewery,alcohol,,,false,Category from the name alone (it says what the business is); not otherwise checked
 gurnick_academy,Gurnick Academy,education_government,,,false,
 h_e_b,H-E-B,retail,,,false,
 habbas_law,Habbas Law,professional_services,,,false,
@@ -384,7 +384,7 @@ habegger,Habegger,real_estate_construction,,,false,
 hakutsuru_sake,Hakutsuru Sake,alcohol,,,false,
 half_batch,Half Batch,,,,false,Not categorised: name unclear from the logo or no reliable description found
 hallway_plumbing,Hallway Plumbing,real_estate_construction,,,false,
-harmony_academy,Harmony Academy,,,,false,Not categorised: name unclear from the logo or no reliable description found
+harmony_academy,Harmony Academy,education_government,,,false,Category from the name alone (it says what the business is); not otherwise checked
 harrah_s,Harrah's,betting_gaming,,,false,
 harris_teeter,Harris Teeter,retail,,Kroger,false,
 hat_creek_burger_company,Hat Creek Burger Company,food_restaurant,,,false,
@@ -416,7 +416,7 @@ hoxworth_blood_center,Hoxworth Blood Center,health_care,,,false,
 hpe,HPE,technology,,,false,
 hr_butler,HR Butler,real_estate_construction,,,false,
 hss,HSS,health_care,,,false,
-hub_international,Hub International,,,,false,Not categorised: name unclear from the logo or no reliable description found
+hub_international,Hub International,insurance,,,false,Insurance brokerage (HUB International)
 huntington,Huntington,banking_financial,,,false,
 hyatt,Hyatt,travel_hospitality,,,false,
 hyatt_vacation_club,Hyatt Vacation Club,travel_hospitality,,,false,
@@ -431,9 +431,9 @@ illinois_department_of_human_services,Illinois Department of Human Services,educ
 illinois_lottery,Illinois Lottery,betting_gaming,,,false,
 im8,IM8,consumer_goods,,,false,
 imperial_brady,Imperial Brady,,,,false,Not categorised: name unclear from the logo or no reliable description found
-imperial_popcorn,Imperial Popcorn,,,,false,Not categorised: name unclear from the logo or no reliable description found
+imperial_popcorn,Imperial Popcorn,food_restaurant,,,false,Category from the name alone (it says what the business is); not otherwise checked
 independence_blue_cross,Independence Blue Cross,insurance,independence_blue_cross,,false,
-indus_hospitality_hampton_inn,Indus Hospitality (Hampton Inn),,,,false,Not categorised: name unclear from the logo or no reliable description found
+indus_hospitality_hampton_inn,Indus Hospitality (Hampton Inn),travel_hospitality,,,false,Category from the name alone (it says what the business is); not otherwise checked
 industrial_supply,Industrial Supply,logistics_industrial,,,false,
 innova_solutions,Innova Solutions,technology,,,false,
 intel,Intel,technology,,,false,
@@ -448,7 +448,7 @@ ioa,IOA,,,,false,Not categorised: name unclear from the logo or no reliable desc
 isc,ISC,,,,false,Not categorised: name unclear from the logo or no reliable description found
 isite,iSite,,,,false,Not categorised: name unclear from the logo or no reliable description found
 itech,iTech,,,,false,Not categorised: name unclear from the logo or no reliable description found
-ivan_s_baked_potatoes,Ivan's Baked Potatoes,,,,false,Not categorised: name unclear from the logo or no reliable description found
+ivan_s_baked_potatoes,Ivan's Baked Potatoes,food_restaurant,,,false,Category from the name alone (it says what the business is); not otherwise checked
 j_r_crickets,J.R. Crickets,food_restaurant,,,false,
 jabil,Jabil,logistics_industrial,,,false,
 jacobsen,Jacobsen,,,,false,Not categorised: name unclear from the logo or no reliable description found
@@ -465,7 +465,7 @@ jkj,JKJ,,,,false,Not categorised: name unclear from the logo or no reliable desc
 joseph_auto_group,Joseph Auto Group,automotive,,,false,
 juan_please,Juan Please,,,,false,Not categorised: name unclear from the logo or no reliable description found
 judi_health,Judi Health,health_care,,,false,
-julia_gin,Julia Gin,,,,false,Not categorised: name unclear from the logo or no reliable description found
+julia_gin,Julia Gin,alcohol,,,false,Category from the name alone (it says what the business is); not otherwise checked
 justin_bruce,Justin Bruce,,,,false,Not categorised: name unclear from the logo or no reliable description found
 justpark,JustPark,technology,,,false,
 k_fish,K-Fish,,,,false,Not categorised: name unclear from the logo or no reliable description found
@@ -476,7 +476,7 @@ keurig_dr_pepper,Keurig Dr Pepper,beverage_nonalcoholic,,,false,
 keybank,KeyBank,banking_financial,,,false,
 keystone_outdoor,Keystone Outdoor,,,,false,Not categorised: name unclear from the logo or no reliable description found
 kia,Kia,automotive,,Hyundai Motor Group,false,
-kickstand_cocktails,Kickstand Cocktails,,,,false,Not categorised: name unclear from the logo or no reliable description found
+kickstand_cocktails,Kickstand Cocktails,alcohol,,,false,Category from the name alone (it says what the business is); not otherwise checked
 kidd_roofing,Kidd Roofing,real_estate_construction,,,false,
 kiesland,Kiesland,,,,false,Not categorised: name unclear from the logo or no reliable description found
 kiewit,Kiewit,real_estate_construction,kiewit,,false,
@@ -521,13 +521,13 @@ les_olson,Les Olson,technology,,,false,
 levi_s,Levi's,retail,,,false,
 levy,Levy,food_restaurant,,,false,
 lexus,Lexus,automotive,,Toyota,false,
-lhm_senior_health,LHM Senior Health,,,,false,Not categorised: name unclear from the logo or no reliable description found
+lhm_senior_health,LHM Senior Health,health_care,,,false,Category from the name alone (it says what the business is); not otherwise checked
 liberty_mutual,Liberty Mutual,insurance,,,false,
 life_fitness,Life Fitness,consumer_goods,,,false,
 limon,Limon,,,,false,Not categorised: name unclear from the logo or no reliable description found
 liquid_death,Liquid Death,beverage_nonalcoholic,,,false,
 liquid_i_v,Liquid I.V.,beverage_nonalcoholic,,,false,
-little_harpeth_chocolate,Little Harpeth Chocolate,,,,false,Not categorised: name unclear from the logo or no reliable description found
+little_harpeth_chocolate,Little Harpeth Chocolate,food_restaurant,,,false,Category from the name alone (it says what the business is); not otherwise checked
 liu,LIU,education_government,,,false,
 los_angeles_times,Los Angeles Times,media_entertainment,,,false,
 los_cuernos,Los Cuernos,,,,false,Not categorised: name unclear from the logo or no reliable description found
@@ -598,7 +598,7 @@ moneygram,MoneyGram,banking_financial,,,false,
 monster_energy,Monster Energy,beverage_nonalcoholic,,,false,
 montefiore_einstein,Montefiore Einstein,health_care,,,false,
 montlick_injury_attorneys,Montlick Injury Attorneys,professional_services,,,false,
-moravia_health,Moravia Health,,,,false,Not categorised: name unclear from the logo or no reliable description found
+moravia_health,Moravia Health,health_care,,,false,Category from the name alone (it says what the business is); not otherwise checked
 mortenson,Mortenson,real_estate_construction,,,false,
 moseley_elevator,Moseley Elevator,real_estate_construction,,,false,
 mountainland_supply,Mountainland Supply,logistics_industrial,,,false,
@@ -648,7 +648,7 @@ ohio_department_of_public_safety,Ohio Department of Public Safety,education_gove
 ohio_lottery,Ohio Lottery,betting_gaming,,,false,
 ohio_state,Ohio (state),education_government,,,false,
 ohiohealth,OhioHealth,health_care,,,false,
-old_greenwood_bbq,Old Greenwood BBQ,,,,false,Not categorised: name unclear from the logo or no reliable description found
+old_greenwood_bbq,Old Greenwood BBQ,food_restaurant,,,false,Category from the name alone (it says what the business is); not otherwise checked
 olipop,Olipop,beverage_nonalcoholic,,,false,
 once_upon_a_coconut,Once Upon a Coconut,beverage_nonalcoholic,,,false,
 one_taco,One Taco,food_restaurant,,,false,
@@ -718,7 +718,7 @@ premier_comfort,Premier Comfort,,,,false,Not categorised: name unclear from the 
 premier_dental,Premier Dental,health_care,,,false,
 price_chopper,Price Chopper,retail,,,false,
 pride_stores,Pride Stores,retail,,,false,
-prime_food,Prime Food,,,,false,Not categorised: name unclear from the logo or no reliable description found
+prime_food,Prime Food,food_restaurant,,,false,Category from the name alone (it says what the business is); not otherwise checked
 primepoint,Primepoint,,,,false,Not categorised: name unclear from the logo or no reliable description found
 primo_hoagies,Primo Hoagies,food_restaurant,,,false,
 primrose_schools,Primrose Schools,education_government,,,false,
@@ -783,7 +783,7 @@ rugs_com,Rugs.com,retail,rugs_com,,false,
 rumpke,Rumpke,energy_utilities,,,false,
 rwjbarnabas_health,RWJBarnabas Health,health_care,,,false,
 sabor_latin_street_grill,Sabor Latin Street Grill,food_restaurant,,,false,
-sai_academy,SAI Academy,,,,false,Not categorised: name unclear from the logo or no reliable description found
+sai_academy,SAI Academy,education_government,,,false,Category from the name alone (it says what the business is); not otherwise checked
 san_diego_community_power,San Diego Community Power,energy_utilities,,,false,
 san_diego_county_ford_dealers,San Diego County Ford Dealers,automotive,,Ford dealers,false,
 san_diego_zoo_wildlife_alliance,San Diego Zoo Wildlife Alliance,travel_hospitality,,,false,
@@ -833,7 +833,7 @@ soonhari,Soonhari,alcohol,,,false,
 sound_transit,Sound Transit,education_government,,,false,
 south_padre_island,South Padre Island,travel_hospitality,,,false,
 southwestern,Southwestern,,,,false,Not categorised: name unclear from the logo or no reliable description found
-soy_kitchen,Soy Kitchen,,,,false,Not categorised: name unclear from the logo or no reliable description found
+soy_kitchen,Soy Kitchen,food_restaurant,,,false,Category from the name alone (it says what the business is); not otherwise checked
 spa,Spa,,,,false,Not categorised: name unclear from the logo or no reliable description found
 sparkling_ice,Sparkling Ice,beverage_nonalcoholic,,,false,
 spec_s,Spec's,retail,,,false,
@@ -879,7 +879,7 @@ tanguay,Tanguay,retail,,,false,
 target,Target,retail,target,,false,
 tcs,TCS,technology,,,false,
 tdot,TDOT,education_government,,,false,
-team_dental,Team Dental,,,,false,Not categorised: name unclear from the logo or no reliable description found
+team_dental,Team Dental,health_care,,,false,Category from the name alone (it says what the business is); not otherwise checked
 telus,TELUS,telecom,telus,,false,
 tennessee_donor_services,Tennessee Donor Services,health_care,,,false,
 tennessee_highway_safety_office,Tennessee Highway Safety Office,education_government,,,false,
@@ -940,7 +940,7 @@ uber_eats,Uber Eats,food_restaurant,,Uber,false,
 uchealth,UCHealth,health_care,uchealth,,false,
 udemy,Udemy,education_government,,,false,
 udf,UDF,retail,,,false,
-ugly_bagel,Ugly Bagel,,,,false,Not categorised: name unclear from the logo or no reliable description found
+ugly_bagel,Ugly Bagel,food_restaurant,,,false,Category from the name alone (it says what the business is); not otherwise checked
 umb,UMB,banking_financial,,,false,
 umpqua_bank,Umpqua Bank,banking_financial,,,false,
 united_concordia,United Concordia,insurance,,,false,

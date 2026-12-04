@@ -7,6 +7,7 @@ One job: fetch API data into `data/raw/` and run the SQL build.
 | `config.py` | Paths, backfill start date, User-Agent, raw file columns |
 | `wiki_pageviews.py` | Wikimedia pageviews → `data/raw/pageviews.parquet` (incremental) |
 | `asa_matches.py` | American Soccer Analysis matches → `data/raw/matches.parquet` |
+| `markets.py` | Census and Statistics Canada metro population → `data/raw/market_population.csv` (yearly, own workflow) |
 | `build.py` | Rebuilds `tracker.duckdb` and runs every data test |
 
 Do NOT load: `data/raw/*.parquet`, `site/`. Unit tests are in

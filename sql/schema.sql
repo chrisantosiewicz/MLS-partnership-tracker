@@ -125,6 +125,71 @@ CREATE TABLE stg_roster_sources (
     notes            VARCHAR
 );
 
+-- Rate card: every public dollar figure for an MLS sponsorship asset
+-- (data/rate_card.csv). basis says what kind of number it is:
+--   'reported'  a specific deal's value as reported by the press (the club
+--               and brand rarely confirm it)
+--   'estimate'  an analyst's market estimate (e.g. SponsorUnited), not a deal
+-- Never present either as what a club was actually paid.
+CREATE TABLE stg_rate_card (
+    value_id           VARCHAR PRIMARY KEY,
+    asset_id           VARCHAR,
+    scope              VARCHAR,     -- 'deal', 'club_tier', 'league_average', 'league_new_deals', 'league_range'
+    club_id            VARCHAR,     -- deal rows only
+    brand_id           VARCHAR,     -- deal rows only
+    tier               VARCHAR,     -- club_tier rows only, e.g. 'SponsorUnited tier 2'
+    basis              VARCHAR,     -- 'reported' or 'estimate'
+    low_usd_per_year   DECIMAL(14, 2),
+    high_usd_per_year  DECIMAL(14, 2),   -- null = open-ended ("more than")
+    total_value_usd    DECIMAL(14, 2),   -- deal rows: the reported total
+    term_years         INTEGER,
+    value_note         VARCHAR,     -- the source's own words
+    publisher          VARCHAR,     -- who published the page we read
+    cited_source       VARCHAR,     -- who the publisher credits for the number
+    source_url         VARCHAR,
+    published_date     DATE,
+    date_checked       DATE,
+    notes              VARCHAR
+);
+
+-- Which clubs SponsorUnited names in each back-of-kit price tier.
+CREATE TABLE stg_rate_card_tiers (
+    tier          VARCHAR,
+    club_id       VARCHAR,
+    source_url    VARCHAR,
+    date_checked  DATE
+);
+
+-- One row per club: its home market and stadium (data/markets.csv). Two
+-- clubs share a metro in Los Angeles and New York, so join population on
+-- census_area, not club_id.
+CREATE TABLE dim_market (
+    club_id              VARCHAR PRIMARY KEY,
+    market_name          VARCHAR NOT NULL,   -- plain-English name, e.g. 'Dallas-Fort Worth'
+    country              VARCHAR NOT NULL,
+    census_area          VARCHAR NOT NULL,   -- Census metro area or Statistics Canada CMA name
+    stadium_name         VARCHAR NOT NULL,
+    stadium_capacity     INTEGER,            -- MLS configuration
+    capacity_source_url  VARCHAR,
+    date_checked         DATE,
+    notes                VARCHAR
+);
+
+-- One row per metro area, written yearly by python/markets.py
+-- (data/raw/market_population.csv). Empty until the first fetch.
+CREATE TABLE stg_market_population (
+    area_name                    VARCHAR PRIMARY KEY,
+    country                      VARCHAR,
+    population                   BIGINT,
+    reference_date               DATE,        -- July 1 of the estimate year
+    source                       VARCHAR,
+    source_url                   VARCHAR,
+    median_household_income_usd  INTEGER,     -- US only, needs CENSUS_API_KEY
+    income_year                  INTEGER,
+    income_source_url            VARCHAR,
+    fetched_at                   TIMESTAMP
+);
+
 -- One row per MLS match from American Soccer Analysis.
 CREATE TABLE dim_match (
     match_id        VARCHAR PRIMARY KEY,
