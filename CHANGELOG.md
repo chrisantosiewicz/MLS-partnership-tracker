@@ -18,13 +18,17 @@ up to the Power BI walkthrough). Walkthrough section 14 covers it.
   outside venue owner).
 - **Official-partner roster**: 1,327 partners from 25 clubs' own pages
   (`data/official_partners.csv`, `roster_brands.csv`, `roster_sources.csv`),
-  1,027 brands, league partners flagged.
+  1,024 brands, league partners flagged. All but 32 categorised: 116 of the
+  hard ones from each club page's link to the partner's own site (notes say
+  which); three duplicates merged (Atomic Data, Rose Pest Solutions, Visit
+  St. Pete-Clearwater).
 - **Markets** (`data/markets.csv`): metro area and stadium capacity per club.
   `python/markets.py` fetches 2025 metro population (Census Bureau, Statistics
   Canada) in a new yearly workflow (`markets.yml`); optional ACS income with
   a `CENSUS_API_KEY` secret.
 - **Whitespace v2**: `mart_club_category_presence`, `mart_category_penetration`
-  and `mart_whitespace_opportunities` (66 open club-category pairs, scored
+  and `mart_whitespace_opportunities` (75 open club-category pairs, 44 with
+  no unclear partner names at the club, scored
   0.6 x demand + 0.4 x metro size, with lookalike brands and an
   unclear-partner flag).
 - **Rate card** (`data/rate_card.csv`, 13 figures: 2 reported deals, 11

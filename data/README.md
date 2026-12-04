@@ -83,7 +83,11 @@ bought. Club pages often show league-wide partners too, so
 | `source_type` | `partner_page`, or `announcement` for clubs with only a news page (CLT, SKC) |
 
 `roster_brands.csv` (one row per brand): `category_id` follows the coding rule
-below; blank when the name was too unclear to code (the `notes` say so).
+below; blank when the name was too unclear to code. When the logo text alone
+was unclear, the category comes from the club page's link to the partner's
+own site, and `notes` names the business and the link (e.g. "Ramos Law
+(ramoslaw.com), linked from COL partner page"). One company listed under two
+names gets one `roster_brand_id`.
 `brand_id` links to `brands.csv` when the brand is also a kit or stadium
 sponsor.
 

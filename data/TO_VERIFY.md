@@ -60,10 +60,11 @@ and the CSV change is in `../CHANGELOG.md`.
   (needed for as-of history before 2026).
 
 ## Phase 2-4 (Dec 4)
-- Uncategorised roster brands (148): most open whitespace pairs sit at a club
-  with some, so they're flagged "check unclear partners first". Categorising
-  the ones at the top-ranked clubs (NYC, LAFC, RBNY, LA, HOU) would turn
-  those pairs into confirmed gaps or remove them.
+- Uncategorised roster brands: 32 left after the Dec 4 pass (116 coded from
+  each club page's link to the partner's own site). The rest have no link,
+  a shortened link (San Diego), or a business that spans categories
+  (Southwestern Family of Companies, ROE). Open pairs at a club with any of
+  them stay flagged "check unclear partners first".
 - SportsPro (Feb 19 2026) quotes SponsorUnited: new venue naming deals in
   2025 "exceeded US$14 million per year". Average or single deal? The
   SponsorUnited report would say.
