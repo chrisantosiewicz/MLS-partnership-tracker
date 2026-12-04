@@ -85,6 +85,46 @@ CREATE TABLE stg_asset_status (
     notes         VARCHAR
 );
 
+-- The official-partner roster: every partner a club's own partner page (or,
+-- for a few clubs, its partnership news page) names. Wider than
+-- stg_partnerships (all partners, not just kit and stadium) but thinner: a
+-- logo says the deal is current on date_checked, nothing about start, end or
+-- value. One row = one club x roster brand, as read on date_checked.
+CREATE TABLE stg_official_partners (
+    club_id          VARCHAR,
+    partner_name     VARCHAR,     -- as shown on the page (logo alt text cleaned up)
+    roster_brand_id  VARCHAR,     -- key into dim_roster_brand
+    designation      VARCHAR,     -- the club's own words, e.g. 'Official Pickle'
+    page_section     VARCHAR,     -- tier heading on the page, e.g. 'Founding Partners'
+    name_confidence  VARCHAR,     -- 'high', or 'low' when the logo text was unclear
+    source_type      VARCHAR,     -- 'partner_page' or 'announcement'
+    source_url       VARCHAR,
+    date_checked     DATE
+);
+
+-- One row per brand in the roster, with its category. Kept apart from
+-- dim_brand so the daily pageviews job doesn't fetch ~1,000 articles;
+-- brand_id links the ~60 that are also kit or stadium sponsors.
+CREATE TABLE dim_roster_brand (
+    roster_brand_id  VARCHAR PRIMARY KEY,
+    brand_name       VARCHAR NOT NULL,
+    category_id      VARCHAR,     -- null = not categorised (unclear name)
+    brand_id         VARCHAR,     -- dim_brand key when the brand is also there
+    parent_company   VARCHAR,
+    league_partner   BOOLEAN NOT NULL,  -- on MLS's own league partner list
+    notes            VARCHAR
+);
+
+-- How complete the roster is for each club.
+CREATE TABLE stg_roster_sources (
+    club_id          VARCHAR PRIMARY KEY,
+    coverage         VARCHAR,     -- 'partner_page', 'announcements' or 'none'
+    source_url       VARCHAR,
+    date_checked     DATE,
+    partners_listed  INTEGER,
+    notes            VARCHAR
+);
+
 -- One row per MLS match from American Soccer Analysis.
 CREATE TABLE dim_match (
     match_id        VARCHAR PRIMARY KEY,

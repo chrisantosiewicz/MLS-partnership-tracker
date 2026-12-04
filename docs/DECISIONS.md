@@ -13,3 +13,8 @@ When a decision changes, edit the line and note the old version.
 - Repo layout follows ICM (github.com/RinDig/icm-architect, MIT): `CLAUDE.md` routes, each folder has a `CONTEXT.md`, the repo is the only home for project files. (Nov 4)
 - Site is light theme only; dark mode was built and removed as not worth the upkeep. (Nov 25)
 - Whitespace ("open categories") is a research list from the three tracked assets only. The site never says a club lacks a partner in a category. (Nov 25)
+- Every club x asset slot is described once: a current deal in `partnerships.csv`, or a row in `asset_status.csv` (`unsold` with a source, or `unknown`). Absence is never implied by a missing row. (Dec 4)
+- Back-of-kit is a fourth tracked asset from the 2026 All-Star break. (Dec 4)
+- Category coding rule written in `data/README.md`; PayPal moved from `crypto_fintech` to `banking_financial` under it. Was: PayPal in `crypto_fintech` (Oct 26). (Dec 4)
+- The official-partner roster lives in its own files (`official_partners.csv`, `roster_brands.csv`), not `brands.csv`, so the daily job doesn't fetch pageviews for ~1,000 brands. Read by hand from club pages, names only, credited per club. A category is called "open" at a club only when the club publishes a full partner list. (Dec 4)
+- Brands on MLS's own partner list are flagged `league_partner` and left out of club-level category counts, because they appear on most clubs' pages through the league deal. (Dec 4)

@@ -59,6 +59,29 @@ SELECT TRIM(club_id),
        NULLIF(TRIM(notes), '')
 FROM read_csv('data/asset_status.csv', header = true, all_varchar = true);
 
+INSERT INTO stg_official_partners
+SELECT TRIM(club_id), TRIM(partner_name), TRIM(roster_brand_id),
+       NULLIF(TRIM(designation), ''), NULLIF(TRIM(page_section), ''),
+       NULLIF(TRIM(name_confidence), ''), NULLIF(TRIM(source_type), ''),
+       NULLIF(TRIM(source_url), ''),
+       CAST(NULLIF(TRIM(date_checked), '') AS DATE)
+FROM read_csv('data/official_partners.csv', header = true, all_varchar = true);
+
+INSERT INTO dim_roster_brand
+SELECT TRIM(roster_brand_id), TRIM(brand_name),
+       NULLIF(TRIM(category_id), ''), NULLIF(TRIM(brand_id), ''),
+       NULLIF(TRIM(parent_company), ''),
+       CAST(TRIM(league_partner) AS BOOLEAN),
+       NULLIF(TRIM(notes), '')
+FROM read_csv('data/roster_brands.csv', header = true, all_varchar = true);
+
+INSERT INTO stg_roster_sources
+SELECT TRIM(club_id), NULLIF(TRIM(coverage), ''), NULLIF(TRIM(source_url), ''),
+       CAST(NULLIF(TRIM(date_checked), '') AS DATE),
+       CAST(NULLIF(TRIM(partners_listed), '') AS INTEGER),
+       NULLIF(TRIM(notes), '')
+FROM read_csv('data/roster_sources.csv', header = true, all_varchar = true);
+
 -- Raw files written by the Python ingestion scripts.
 INSERT INTO fact_pageviews_daily
 SELECT article, view_date, views

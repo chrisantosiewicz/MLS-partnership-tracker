@@ -57,6 +57,42 @@ can't look the same.
 When a deal is found, add it to `partnerships.csv` and delete the status row in
 the same change.
 
+## `official_partners.csv`, `roster_brands.csv`, `roster_sources.csv`: the partner roster
+
+Every partner a club names on its own partner page, not only kit and stadium
+deals. Read Dec 4, 2026, one page per club, names and designations only (no
+logos), crediting each club through `source_url`. The MLS terms of service
+allow personal, non-commercial use and bar automated collection for commercial
+purposes; this is a non-commercial portfolio dataset, read a page at a time.
+
+**What a row proves:** the club listed the brand as a partner on
+`date_checked`. It says nothing about start, end, value or what the brand
+bought. Club pages often show league-wide partners too, so
+`roster_brands.league_partner` marks brands on MLS's own partner list
+(https://www.mlssoccer.com/about/official-partners).
+
+`official_partners.csv` (one row per club x brand)
+
+| Column | Meaning |
+|--------|---------|
+| `partner_name` | As shown on the page, with file-name alt text turned into the brand it names |
+| `roster_brand_id` | Key into `roster_brands.csv` |
+| `designation` | The club's own words, when the page gives them ("Official Pickle") |
+| `page_section` | The tier heading the logo sits under ("Founding Partners") |
+| `name_confidence` | `low` when the logo text was unclear (an acronym or a file name). Low rows stay in, but read them with care |
+| `source_type` | `partner_page`, or `announcement` for clubs with only a news page (CLT, SKC) |
+
+`roster_brands.csv` (one row per brand): `category_id` follows the coding rule
+below; blank when the name was too unclear to code (the `notes` say so).
+`brand_id` links to `brands.csv` when the brand is also a kit or stadium
+sponsor.
+
+`roster_sources.csv` (one row per club): `coverage` is `partner_page` (a full
+list), `announcements` (a news page: incomplete, and some deals may have
+ended) or `none` (NE, POR, STL, TOR, VAN publish no list; not collected yet).
+Analysis that calls a category "open" at a club uses only `partner_page`
+clubs.
+
 ## `brands.csv`
 
 | Column | Meaning |
