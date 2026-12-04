@@ -18,3 +18,4 @@ Baseline ratings below are **provisional**, taken from Chris's project brief. Ch
 | Week | Changes |
 |------|---------|
 | 1 (Oct 26 to Nov 1) | Tracker created with provisional baselines. Claude built the foundation at Chris's request; ratings move only after the walkthrough (`WALKTHROUGH.md`) shows Chris can explain each piece. |
+| Dec 4 | Claude built phases 0 to 5 of the audit plan (inventory, roster, markets, whitespace and rate-card marts, Opportunities page, Tableau feed) at Chris's request. No rating moves: walkthrough section 14 comes first. The Tableau dashboard itself is Chris's build (`TABLEAU_GUIDE.md`) and will count as skill 6 evidence. |

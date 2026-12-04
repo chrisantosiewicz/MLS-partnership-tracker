@@ -15,8 +15,10 @@ from charts import raw_html
 ```
 
 Pick a club. Every partner links to its source. The open-category list is a
-starting point for prospecting research: categories that at least three other
-clubs sell a tracked asset to, with the brands that buy them.
+starting point for prospecting research. For the 23 clubs that publish a full
+partner list, it shows categories where most clubs have a partner and this one
+has none we could find, with the brands that buy them elsewhere. For the other
+seven it falls back to the kit and stadium deals only, and says so.
 
 ```{python}
 #| output: asis
