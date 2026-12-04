@@ -13,7 +13,7 @@ one continuous span of seasons. A renewal with the same brand extends
 |--------|---------|
 | `club_id` | Club code from `clubs.csv` |
 | `brand_id` | Brand code from `brands.csv` |
-| `asset_id` | `front_of_kit`, `sleeve` or `stadium_naming` (see `assets.csv`) |
+| `asset_id` | `front_of_kit`, `sleeve`, `back_of_kit` or `stadium_naming` (see `assets.csv`) |
 | `kit_scope` | `all` (every kit), `primary` or `secondary`. Used when a club has different partners on home and away kits |
 | `start_season` | First season of the deal |
 | `start_season_basis` | `announced` = the deal's real first season, from a source. `first_observed` = the first season we have a source for; the deal may be older |
@@ -38,6 +38,25 @@ one continuous span of seasons. A renewal with the same brand extends
    `announced`, is a normal edit: update the row and `date_checked`, and add a
    line to `CHANGELOG.md`.
 
+## `asset_status.csv`: assets no current deal covers
+
+**Grain:** one row = one club x asset x season with no current deal in
+`partnerships.csv`. Together the two files describe every club x asset slot
+exactly once (two tests check this), so "no partner" and "not researched yet"
+can't look the same.
+
+| Column | Meaning |
+|--------|---------|
+| `club_id`, `asset_id` | Keys from `clubs.csv` and `assets.csv` |
+| `season` | Season the status applies to. The inventory mart reads the latest season in the file |
+| `status` | `unsold`: a source says no brand holds the asset. `unknown`: no deal found and no source either way (say what was searched in `notes`) |
+| `seller` | Who could sell it: `club`, or `stadium_owner` for a venue the club doesn't control (Soldier Field, BC Place) |
+| `source_type`, `source_url`, `date_checked` | As in `partnerships.csv` |
+| `notes` | What the source says, conflicts, and what would change the status |
+
+When a deal is found, add it to `partnerships.csv` and delete the status row in
+the same change.
+
 ## `brands.csv`
 
 | Column | Meaning |
@@ -45,7 +64,7 @@ one continuous span of seasons. A renewal with the same brand extends
 | `brand_id` | Short code used as the key |
 | `brand_name` | Name as it appears on the kit or stadium |
 | `parent_company` | Owner, when different from the brand |
-| `category_id` | From `categories.csv`. A category belongs to the brand, not the deal |
+| `category_id` | From `categories.csv`. A category belongs to the brand, not the deal. Coding rule below |
 | `wikipedia_article` | Exact English Wikipedia title used for pageviews. Blank only if `no_article_reason` is filled |
 | `no_article_reason` | Why there's no article ("No English Wikipedia article found", "Article title not yet confirmed") |
 | `notes` | Free text |
@@ -60,6 +79,20 @@ one continuous span of seasons. A renewal with the same brand extends
 | `conference` | Eastern or Western (2026) |
 | `wikipedia_article` | English Wikipedia title for pageviews |
 | `asa_team_name` | Team name in the American Soccer Analysis API (checked against its teams endpoint on 2026-10-26) |
+
+### Category coding rule
+1. Code the brand's main business, as its parent company describes it (annual
+   report or "about" page), not what the deal promotes.
+2. Banks, credit unions and payment companies are `banking_financial`,
+   including digital-only banks (Nu, Inter&Co) and PayPal.
+   `crypto_fintech` is for crypto exchanges and non-bank investing or trading
+   apps.
+3. A health insurer is `insurance`; a hospital system or clinic is
+   `health_care`, even when the two share a parent (Select Health and
+   Intermountain Health).
+4. Software sold to businesses is `technology`, even when the buyers are banks
+   (Q2).
+5. When a brand fits two categories, pick one, and write the other in `notes`.
 
 ## `categories.csv` and `assets.csv`
 

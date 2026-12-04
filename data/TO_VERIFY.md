@@ -18,8 +18,22 @@ and the CSV change is in `../CHANGELOG.md`.
   kit too, so the BofA row stays `kit_scope = primary`. A Barchart copy of the
   BofA release returned no text; find the club's own release.
 - Magellan Corporation: which company, which category.
+- Orlando sleeve: English Wikipedia's 2026 season table lists Exploria; the
+  forsoccer.com roundup and the club's 2026 kit release name no sleeve
+  partner. `asset_status.csv` says unsold; a match photo would settle it.
+- Stade Saputo (MTL): named for the Saputo family, who helped fund it. Is it a
+  paid naming deal with Saputo Inc.? `unknown` in `asset_status.csv` until a
+  source says.
+
+## Back-of-kit (new asset from the 2026 All-Star break)
+- 25 clubs are `unknown` in `asset_status.csv`: no announcement found on
+  Dec 4, 2026. Check each club's news page and a recent match photo; move a
+  club to `partnerships.csv` (sold) or to `unsold` with the source.
+- Inter Miami (Nu): confirm whether the patch is on every kit or only the
+  Cénit third kit (the row is `all`, from Sportico).
 
 ## Brands
+- DUDE Wipes and El Mexicano: confirm Wikipedia titles (added Dec 4).
 - Confirm Wikipedia titles for brands marked "Article title not yet confirmed"
   in `brands.csv`, plus every title the daily run's `warn_` test lists.
 - Puyallup Tribe: check the Wikipedia title.

@@ -69,6 +69,22 @@ CREATE TABLE stg_partnerships (
     sold_by                      VARCHAR      -- 'club' or 'stadium_owner' (an external venue, e.g. an NFL stadium)
 );
 
+-- One row = one club x asset x season that NO current deal covers: an asset
+-- confirmed unsold, or one we couldn't confirm either way. Sold assets live in
+-- stg_partnerships, so a slot is described in exactly one of the two places
+-- (tests/test_asset_status_no_conflict.sql, test_asset_inventory_complete.sql).
+CREATE TABLE stg_asset_status (
+    club_id       VARCHAR,
+    asset_id      VARCHAR,
+    season        INTEGER,
+    status        VARCHAR,     -- 'unsold' (a source says no brand holds it) or 'unknown'
+    seller        VARCHAR,     -- 'club' or 'stadium_owner': who could sell it
+    source_type   VARCHAR,     -- 'primary', 'press' or 'roundup'
+    source_url    VARCHAR,
+    date_checked  DATE,
+    notes         VARCHAR
+);
+
 -- One row per MLS match from American Soccer Analysis.
 CREATE TABLE dim_match (
     match_id        VARCHAR PRIMARY KEY,

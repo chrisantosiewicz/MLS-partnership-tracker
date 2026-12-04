@@ -5,7 +5,7 @@ health_care,Health Care,"Hospital systems, health insurers' provider arms, clini
 automotive,Automotive,"Car makers, dealers and auto services"
 telecom,Telecommunications,"Wireless, cable and internet providers"
 technology,Technology & Software,"Software, hardware, IT services, cloud and data"
-crypto_fintech,Crypto & Fintech,"Crypto exchanges, digital-only finance apps"
+crypto_fintech,Crypto & Fintech,"Crypto exchanges and non-bank investing or trading apps. Banks (digital-only too) and payment companies go in banking_financial"
 beverage_nonalcoholic,Non-Alcoholic Beverages,"Soft drinks, water, sports drinks, coffee"
 alcohol,Alcoholic Beverages,"Beer, wine, spirits, hard seltzer"
 food_restaurant,Food & Restaurants,"Packaged food, grocery brands, restaurant chains"

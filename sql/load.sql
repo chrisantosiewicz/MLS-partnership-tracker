@@ -47,6 +47,18 @@ SELECT TRIM(club_id),
        NULLIF(TRIM(sold_by), '')
 FROM read_csv('data/partnerships.csv', header = true, all_varchar = true);
 
+INSERT INTO stg_asset_status
+SELECT TRIM(club_id),
+       TRIM(asset_id),
+       CAST(NULLIF(TRIM(season), '') AS INTEGER),
+       NULLIF(TRIM(status), ''),
+       NULLIF(TRIM(seller), ''),
+       NULLIF(TRIM(source_type), ''),
+       NULLIF(TRIM(source_url), ''),
+       CAST(NULLIF(TRIM(date_checked), '') AS DATE),
+       NULLIF(TRIM(notes), '')
+FROM read_csv('data/asset_status.csv', header = true, all_varchar = true);
+
 -- Raw files written by the Python ingestion scripts.
 INSERT INTO fact_pageviews_daily
 SELECT article, view_date, views
