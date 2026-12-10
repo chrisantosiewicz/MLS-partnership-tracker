@@ -5,6 +5,46 @@ Dataset and pipeline changes, newest first. Dataset versions are git tags
 
 ## Unreleased
 
+### Opportunities: inventory, roster, markets and value (Dec 4)
+Built by Claude at Chris's request (phases 0 to 5 of the Dec 4 audit plan,
+up to the Power BI walkthrough). Walkthrough section 14 covers it.
+- **Back of kit** is a fourth asset. Five sourced patches (DUDE Wipes at
+  Houston and San Jose, El Mexicano at LAFC, Frigidaire at Charlotte, Nu at
+  Inter Miami); 25 clubs unknown. New brands: DUDE Wipes, El Mexicano,
+  Frigidaire. PayPal recoded to banking under a written category rule.
+- **Asset status** (`data/asset_status.csv`, `mart_asset_inventory`): every
+  club x asset is sold, unsold (with who could sell it) or unknown. 4 sleeves
+  and 4 stadium names confirmed unsold (3 of the stadiums belong to an
+  outside venue owner).
+- **Official-partner roster**: 1,327 partners from 25 clubs' own pages
+  (`data/official_partners.csv`, `roster_brands.csv`, `roster_sources.csv`),
+  1,024 brands, league partners flagged. All but 32 categorised: 116 of the
+  hard ones from each club page's link to the partner's own site (notes say
+  which); three duplicates merged (Atomic Data, Rose Pest Solutions, Visit
+  St. Pete-Clearwater).
+- **Markets** (`data/markets.csv`): metro area and stadium capacity per club.
+  `python/markets.py` fetches 2025 metro population (Census Bureau, Statistics
+  Canada) in a new yearly workflow (`markets.yml`); optional ACS income with
+  a `CENSUS_API_KEY` secret.
+- **Whitespace v2**: `mart_club_category_presence`, `mart_category_penetration`
+  and `mart_whitespace_opportunities` (75 open club-category pairs, 44 with
+  no unclear partner names at the club, scored
+  0.6 x demand + 0.4 x metro size, with lookalike brands and an
+  unclear-partner flag).
+- **Rate card** (`data/rate_card.csv`, 13 figures: 2 reported deals, 11
+  SponsorUnited or Sportico estimates) and `mart_open_inventory`, which gives
+  each club-sellable open asset a sourced benchmark range.
+- **Site**: new Opportunities page (inventory chart, open inventory with
+  benchmarks, category penetration chart, ranked whitespace table, rate card,
+  Tableau embed slot, CSV downloads); back of kit on the Sponsors directory,
+  club profiles and market map; club profiles use the roster for open
+  categories where the club publishes a full list.
+- **Tableau feed**: `python/export_tableau.py` writes nine CSVs to
+  `site/data/` on every daily build; `docs/tableau/sync_sheet.gs` copies them
+  into a Google Sheet daily; `docs/TABLEAU_GUIDE.md` is Chris's build guide.
+- Tests: 16 new SQL tests and 2 warnings (asset status, roster, markets,
+  whitespace, rate card, open inventory); 13 new Python unit tests.
+
 ### Market intelligence (Nov 25, PR after #8)
 - **Brands page**: a searchable directory of all 77 current sponsor brands
   with owner, category, clubs, assets and Wikipedia attention, plus a
