@@ -10,6 +10,7 @@ DATA_DIR = REPO_ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 PAGEVIEWS_FILE = RAW_DIR / "pageviews.parquet"
 MATCHES_FILE = RAW_DIR / "matches.parquet"
+MARKET_POPULATION_FILE = RAW_DIR / "market_population.csv"
 
 # Backfill pageviews and matches from this date.
 START_DATE = date(2023, 1, 1)
@@ -30,10 +31,16 @@ MATCHES_COLUMNS = (
     "home_team_name VARCHAR, away_team_name VARCHAR, "
     "home_score INTEGER, away_score INTEGER, status VARCHAR"
 )
+# Written by markets.py, yearly. A header-only file means "not fetched yet";
+# the build still runs and the market-size columns stay empty.
+MARKET_POPULATION_HEADER = (
+    "area_name,country,population,reference_date,source,source_url,"
+    "median_household_income_usd,income_year,income_source_url,fetched_at\n"
+)
 
 
 def ensure_raw_files() -> None:
-    """Create empty raw Parquet files if they don't exist yet."""
+    """Create empty raw files if they don't exist yet."""
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     for path, columns in [(PAGEVIEWS_FILE, PAGEVIEWS_COLUMNS), (MATCHES_FILE, MATCHES_COLUMNS)]:
         if not path.exists():
@@ -41,3 +48,5 @@ def ensure_raw_files() -> None:
             con.execute(f"CREATE TABLE empty ({columns})")
             con.execute(f"COPY empty TO '{path.as_posix()}' (FORMAT parquet)")
             con.close()
+    if not MARKET_POPULATION_FILE.exists():
+        MARKET_POPULATION_FILE.write_text(MARKET_POPULATION_HEADER)

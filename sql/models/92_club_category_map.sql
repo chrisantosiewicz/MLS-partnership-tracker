@@ -2,7 +2,8 @@
 -- through which assets. The "market map" of current deals.
 --
 -- Grain: one row per club x category with at least one current deal.
--- Only the three tracked assets (front of kit, sleeve, stadium name) count;
+-- Only the four tracked assets (front of kit, sleeve, stadium name, back of
+-- kit) count;
 -- a club may hold other deals in a category that this dataset doesn't track.
 
 CREATE TABLE mart_club_category_map AS

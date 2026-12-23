@@ -47,7 +47,82 @@ SELECT TRIM(club_id),
        NULLIF(TRIM(sold_by), '')
 FROM read_csv('data/partnerships.csv', header = true, all_varchar = true);
 
+INSERT INTO stg_asset_status
+SELECT TRIM(club_id),
+       TRIM(asset_id),
+       CAST(NULLIF(TRIM(season), '') AS INTEGER),
+       NULLIF(TRIM(status), ''),
+       NULLIF(TRIM(seller), ''),
+       NULLIF(TRIM(source_type), ''),
+       NULLIF(TRIM(source_url), ''),
+       CAST(NULLIF(TRIM(date_checked), '') AS DATE),
+       NULLIF(TRIM(notes), '')
+FROM read_csv('data/asset_status.csv', header = true, all_varchar = true);
+
+INSERT INTO stg_official_partners
+SELECT TRIM(club_id), TRIM(partner_name), TRIM(roster_brand_id),
+       NULLIF(TRIM(designation), ''), NULLIF(TRIM(page_section), ''),
+       NULLIF(TRIM(name_confidence), ''), NULLIF(TRIM(source_type), ''),
+       NULLIF(TRIM(source_url), ''),
+       CAST(NULLIF(TRIM(date_checked), '') AS DATE)
+FROM read_csv('data/official_partners.csv', header = true, all_varchar = true);
+
+INSERT INTO dim_roster_brand
+SELECT TRIM(roster_brand_id), TRIM(brand_name),
+       NULLIF(TRIM(category_id), ''), NULLIF(TRIM(brand_id), ''),
+       NULLIF(TRIM(parent_company), ''),
+       CAST(TRIM(league_partner) AS BOOLEAN),
+       NULLIF(TRIM(notes), '')
+FROM read_csv('data/roster_brands.csv', header = true, all_varchar = true);
+
+INSERT INTO stg_roster_sources
+SELECT TRIM(club_id), NULLIF(TRIM(coverage), ''), NULLIF(TRIM(source_url), ''),
+       CAST(NULLIF(TRIM(date_checked), '') AS DATE),
+       CAST(NULLIF(TRIM(partners_listed), '') AS INTEGER),
+       NULLIF(TRIM(notes), '')
+FROM read_csv('data/roster_sources.csv', header = true, all_varchar = true);
+
+INSERT INTO dim_market
+SELECT TRIM(club_id), TRIM(market_name), TRIM(country), TRIM(census_area),
+       TRIM(stadium_name),
+       CAST(NULLIF(TRIM(stadium_capacity), '') AS INTEGER),
+       NULLIF(TRIM(capacity_source_url), ''),
+       CAST(NULLIF(TRIM(date_checked), '') AS DATE),
+       NULLIF(TRIM(notes), '')
+FROM read_csv('data/markets.csv', header = true, all_varchar = true);
+
+INSERT INTO stg_rate_card
+SELECT TRIM(value_id), TRIM(asset_id), TRIM(scope),
+       NULLIF(TRIM(club_id), ''), NULLIF(TRIM(brand_id), ''), NULLIF(TRIM(tier), ''),
+       TRIM(basis),
+       CAST(NULLIF(TRIM(low_usd_per_year), '') AS DECIMAL(14, 2)),
+       CAST(NULLIF(TRIM(high_usd_per_year), '') AS DECIMAL(14, 2)),
+       CAST(NULLIF(TRIM(total_value_usd), '') AS DECIMAL(14, 2)),
+       CAST(NULLIF(TRIM(term_years), '') AS INTEGER),
+       NULLIF(TRIM(value_note), ''), NULLIF(TRIM(publisher), ''),
+       NULLIF(TRIM(cited_source), ''), NULLIF(TRIM(source_url), ''),
+       CAST(NULLIF(TRIM(published_date), '') AS DATE),
+       CAST(NULLIF(TRIM(date_checked), '') AS DATE),
+       NULLIF(TRIM(notes), '')
+FROM read_csv('data/rate_card.csv', header = true, all_varchar = true);
+
+INSERT INTO stg_rate_card_tiers
+SELECT TRIM(tier), TRIM(club_id), NULLIF(TRIM(source_url), ''),
+       CAST(NULLIF(TRIM(date_checked), '') AS DATE)
+FROM read_csv('data/rate_card_tiers.csv', header = true, all_varchar = true);
+
 -- Raw files written by the Python ingestion scripts.
+INSERT INTO stg_market_population
+SELECT area_name, country,
+       CAST(NULLIF(population, '') AS BIGINT),
+       CAST(NULLIF(reference_date, '') AS DATE),
+       source, source_url,
+       CAST(NULLIF(median_household_income_usd, '') AS INTEGER),
+       CAST(NULLIF(income_year, '') AS INTEGER),
+       NULLIF(income_source_url, ''),
+       CAST(NULLIF(fetched_at, '') AS TIMESTAMP)
+FROM read_csv('data/raw/market_population.csv', header = true, all_varchar = true);
+
 INSERT INTO fact_pageviews_daily
 SELECT article, view_date, views
 FROM read_parquet('data/raw/pageviews.parquet');

@@ -10,6 +10,7 @@ Nothing here is read by the pipeline.
 | `DECISIONS.md` | Standing decisions. One line each, with the date |
 | `DATA_MODEL.md` | ERD and table grains, for visitors and reviewers |
 | `WALKTHROUGH.md` | Teaching plan for the Claude-built foundation |
+| `TABLEAU_GUIDE.md` | Step-by-step build of the Tableau Public dashboard (Chris builds it); `tableau/sync_sheet.gs` feeds its Google Sheet |
 | `REPORT_SQL.md` | Specs for the report-expansion models (arrives with PR #4) |
 | `_archive/` | Superseded plans and finished weeks of the log |
 

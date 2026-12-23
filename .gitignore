@@ -25,3 +25,6 @@ site/_preview/
 
 # Half-written raw files (renamed into place when complete)
 *.tmp.parquet
+
+# Tableau CSV exports, written by python/export_tableau.py on every build
+site/data/

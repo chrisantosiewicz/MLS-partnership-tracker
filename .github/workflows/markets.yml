@@ -1,0 +1,63 @@
+# Yearly market data: metro-area population for every MLS market.
+#
+# Population estimates change once a year (Statistics Canada in January,
+# the Census Bureau in March), so this runs on April 1 instead of daily, and
+# whenever the market list or the script changes. It commits
+# data/raw/market_population.csv back to the branch it ran on; the daily
+# build then picks it up.
+#
+# Optional: add a repository secret CENSUS_API_KEY (free from
+# https://api.census.gov/data/key_signup.html) to also fetch median
+# household income.
+
+name: Market data
+
+on:
+  schedule:
+    - cron: "0 12 1 4 *"      # 12:00 UTC on April 1
+  workflow_dispatch:
+  push:
+    paths: ["python/markets.py", "data/markets.csv", ".github/workflows/markets.yml"]
+
+permissions:
+  contents: write   # commit data/raw/market_population.csv
+
+concurrency:
+  group: market-data-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Unit tests for the fetch script
+        run: pytest -q tests/python/test_markets.py
+
+      - name: Fetch metro population (Census, Statistics Canada)
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: python python/markets.py
+
+      - name: Commit the refreshed file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/market_population.csv
+          if git diff --cached --quiet; then
+            echo "No change in market population."
+          else
+            git commit -m "Market population refresh $(date -u +%F)"
+            # The daily build may have pushed in the meantime.
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

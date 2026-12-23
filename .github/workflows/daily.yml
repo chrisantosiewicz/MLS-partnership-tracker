@@ -51,6 +51,9 @@ jobs:
       - name: Build warehouse and run data tests
         run: python python/build.py
 
+      - name: Export CSVs for the site and Tableau
+        run: python python/export_tableau.py
+
       - uses: quarto-dev/quarto-actions/setup@v2
 
       - name: Render site

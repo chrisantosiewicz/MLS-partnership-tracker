@@ -54,11 +54,12 @@ print(raw_html(f"""
 <section class="hero">
   <div class="eyebrow">Sponsorship research · Public-attention data</div>
   <h1>Who sponsors MLS, and who's paying attention?</h1>
-  <p>Every front-of-kit, sleeve and stadium naming partner across all {int(s.clubs_total)} MLS clubs,
+  <p>Every front-of-kit, sleeve, back-of-kit and stadium naming partner across all {int(s.clubs_total)} MLS clubs,
   each with a cited source, joined to daily Wikipedia attention for every club and sponsor brand
   and {int(s.club_match_days):,} club match days.</p>
   <div class="hero-actions">
     <a class="btn-solid" href="sponsors.html">Explore the sponsors</a>
+    <a class="btn-ghost" href="opportunities.html">Find open categories</a>
     <a class="btn-ghost" href="clubs.html">Open a club profile</a>
     <a class="btn-ghost" href="attention.html">See match-day attention</a>
   </div>
@@ -67,7 +68,7 @@ print(raw_html(f"""
 """))
 print(raw_html(charts.kpi_row([
     (f"{int(s.current_deals)}", "Current deals", f"{int(s.brands)} sponsor brands"),
-    (f"{int(s.clubs_covered)}/{int(s.clubs_total)}", "Clubs covered", "front of kit, sleeve, stadium"),
+    (f"{int(s.clubs_covered)}/{int(s.clubs_total)}", "Clubs covered", "kit, sleeve, stadium"),
     (f"{s.rows_sourced / s.rows_total:.0%}", "Rows with a source", f"last checked {charts.show_date(s.last_checked)}"),
     (f"{int(s.club_match_days):,}", "Club match days", f"pageviews since {s.pageviews_from:%Y}"),
 ])))

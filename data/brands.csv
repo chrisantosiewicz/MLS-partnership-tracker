@@ -48,7 +48,7 @@ nu,Nu,Nu Holdings,banking_financial,Nubank,,Digital bank (Nubank)
 nutrisource,NutriSource,,consumer_goods,,No English Wikipedia article found,Pet food brand
 oanda,OANDA,,banking_financial,OANDA,,Currency trading broker
 orlando_health,Orlando Health,,health_care,Orlando Health,,
-paypal,PayPal,PayPal Holdings,crypto_fintech,PayPal,,Digital payments
+paypal,PayPal,PayPal Holdings,banking_financial,PayPal,,Digital payments
 providence,Providence,,health_care,,Article title not yet confirmed,Health system
 purina,Purina,Nestlé,consumer_goods,Nestlé Purina PetCare,,
 puyallup_tribe,Puyallup Tribe of Indians,,education_government,Puyallup people,,Article title to confirm
@@ -76,3 +76,6 @@ tql,TQL,Total Quality Logistics,logistics_industrial,Total Quality Logistics,,
 uchealth,UCHealth,,health_care,UCHealth,,
 ut_southwestern,UT Southwestern Medical Center,University of Texas,health_care,University of Texas Southwestern Medical Center,,
 yeti,YETI,YETI Holdings,consumer_goods,,Article title not yet confirmed,
+dude_wipes,DUDE Wipes,DUDE Products,consumer_goods,,Article title not yet confirmed,Flushable wipes and personal care
+el_mexicano,El Mexicano,Marquez Brothers International,food_restaurant,,Article title not yet confirmed,"Mexican cheeses, creams and meats (founded 1981)"
+frigidaire,Frigidaire,Electrolux Group,consumer_goods,Frigidaire,,Home appliances

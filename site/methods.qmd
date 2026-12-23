@@ -53,6 +53,27 @@ print(f"**Data status:** {int(s.current_deals)} current deals across {int(s.club
   owner sold the name. Kit assets are always sold by the club.
 - **Reported values** are shown only when a published source reports them,
   and are labelled "reported".
+- **Back of kit** is a fourth tracked asset: MLS clubs could sell a patch on
+  the lower back of the shirt from the 2026 All-Star break. A club with no
+  announced patch is "unknown", not "unsold".
+- **Asset status.** Every club x asset is described once: a current deal,
+  a sourced "unsold" (with who could sell it: the club, or an outside venue
+  owner such as Soldier Field), or "unknown". Only club-sellable, confirmed
+  unsold assets are called open inventory.
+- **Partner roster.** For 23 clubs we read the full partner page (1,327
+  partners across 25 clubs, counting two clubs' announcement pages), names
+  only, and coded each brand to a category. Brands on MLS's own league
+  partner list are left out of club counts. A category is "open" at a club
+  only when that club publishes a full list; elsewhere it is unknown.
+- **Opportunity score** = 0.6 x demand (share of covered clubs with a
+  partner in the category) + 0.4 x market size (rank of the club's metro
+  population), 0 to 100. The weights are a judgment call; both inputs are
+  in the downloadable data. Metro population is a stand-in for how many
+  people a sponsor could reach, not a measure of value.
+- **Dollar figures** come from a rate card of every public figure we found:
+  "reported" deal values from the press and "estimate" projections from
+  analysts (SponsorUnited). Neither is what a club was paid. Open assets get
+  a benchmark range, not a price.
 - **Coverage.** The dataset is maintained by hand and may miss recent changes.
   Each row links to its source and the date it was checked. Open questions
   are listed in
@@ -74,3 +95,12 @@ yesterday's site stays up. The data model is documented in
   Licensed CC BY 4.0.
 - **Pageviews:** [Wikimedia Analytics API](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/) (CC0).
 - **Match schedules and results:** [American Soccer Analysis](https://www.americansocceranalysis.com/).
+- **Partner rosters:** each club's own partner page, read by hand on the
+  date shown, names only (no logos). Sources per club are in
+  [`data/roster_sources.csv`](https://github.com/chrisantosiewicz/MLS-partnership-tracker/blob/main/data/roster_sources.csv).
+- **Metro population:** US Census Bureau, Vintage 2025 population estimates;
+  Statistics Canada, Table 17-10-0148-01 (Source: Statistics Canada).
+- **Dollar figures:** SponsorUnited (via its published insights and
+  SportsPro), Front Office Sports (citing Forbes and Sportico), Sportico.
+  Each figure links to its page in
+  [`data/rate_card.csv`](https://github.com/chrisantosiewicz/MLS-partnership-tracker/blob/main/data/rate_card.csv).

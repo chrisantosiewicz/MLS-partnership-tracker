@@ -274,6 +274,50 @@ Written by Claude on Nov 25 at Chris's request.
 
 ---
 
+## 14. Inventory, roster and markets (skills 1, 4 and 5) · `sql/models/96_` to `99_`, `python/markets.py`
+
+Written by Claude on Dec 4 at Chris's request ("do everything up to the
+Power BI walkthrough"). None of it counts as Chris's evidence until he can
+explain it.
+
+- `96_asset_inventory.sql`: one row per club x asset. Why `status` has three
+  values and why "unknown" is not "unsold". The `stg_asset_status` and
+  `test_asset_status_no_conflict` pair: a slot is described in exactly one
+  place.
+- `python/markets.py` and `.github/workflows/markets.yml`: why population is
+  fetched yearly in its own workflow, how the script fails loudly when a
+  metro name doesn't match, and why the unit tests use fake Census and
+  Statistics Canada tables.
+- `97_category_penetration.sql`: `UNION` (not `UNION ALL`) to merge roster
+  and deal evidence; `has_partner` as TRUE / FALSE / NULL and what NULL
+  means; why league partners are filtered out.
+- `98_whitespace_opportunities.sql`: `PERCENT_RANK` over only the clubs
+  with a population; the score and its weights; `list_contains` to drop the
+  club's own brands from its lookalike list; the unclear-partner flag.
+- `99_rate_card_and_open_inventory.sql`: "first match wins" with
+  `COALESCE` across a club-tier join and an asset default; why venue-owned
+  assets get no benchmark.
+- `python/export_tableau.py`: one export per grain, and why a broken mart
+  stops the export instead of publishing an empty file.
+
+**Exercises**
+1. Rewrite `has_partner` with a `LEFT JOIN` and `CASE` without looking.
+   Then break it on purpose (move the coverage condition into `WHERE`) and
+   watch `test_whitespace_only_covered_clubs` fail.
+2. Change the weights to 0.5 / 0.5 in a scratch query. Which top-10 pairs
+   move? Write two sentences a VP could read.
+3. Add one figure to `data/rate_card.csv` from a source you find. Which
+   tests guard you if you get the per-year math wrong?
+
+**Questions**
+1. Why does the score fall back to demand alone when population is missing,
+   instead of dropping the row?
+2. Two clubs share New York's metro. Is that a problem for the ranking?
+3. SponsorUnited puts RBNY in "tiers 3-5" for back of kit despite a 20M
+   metro. What would you say about that number in a meeting?
+
+---
+
 ## Interview defense (skill 7), end of walkthrough
 1. "Walk me through how a new day of data gets onto the page."
 2. "How do you know your sponsor data is right?"

@@ -1,6 +1,6 @@
 ---
 title: "Sponsors"
-subtitle: "Who holds every MLS club's front of kit, sleeve and stadium name, and which industries are buying"
+subtitle: "Who holds every MLS club's front of kit, sleeve, stadium name and back of kit, and which industries are buying"
 description: "A sourced directory of MLS club sponsors, the sponsor-category landscape, and who sells stadium naming rights."
 ---
 
@@ -18,7 +18,7 @@ missing_article = charts.query(
     "SELECT COUNT(*) FROM dim_brand WHERE wikipedia_article IS NULL").iloc[0, 0]
 n = len(directory)
 cover = {col: int(directory[col].notna().sum())
-         for col in ["front_of_kit_brand", "sleeve_brand", "stadium_brand"]}
+         for col in ["front_of_kit_brand", "sleeve_brand", "stadium_brand", "back_of_kit_brand"]}
 ```
 
 ## Who sponsors each club?
@@ -27,10 +27,12 @@ cover = {col: int(directory[col].notna().sum())
 #| output: asis
 print(f"Front-of-kit partner recorded for **{cover['front_of_kit_brand']} of {n}** clubs, "
       f"sleeve partner for **{cover['sleeve_brand']} of {n}**, stadium naming partner for "
-      f"**{cover['stadium_brand']} of {n}**. \"Not recorded\" means no sourced deal: some "
-      "stadiums have no paid name (Montréal's Stade Saputo carries the owner's company name), "
-      "and some sleeves are unsold or unconfirmed. Search or filter below; every row links to "
-      "its source.\n")
+      f"**{cover['stadium_brand']} of {n}**, and back-of-kit partner (new from the 2026 "
+      f"All-Star break) for **{cover['back_of_kit_brand']} of {n}**. \"Not recorded\" means no "
+      "sourced deal: some stadiums have no paid name (Montréal's Stade Saputo carries the "
+      "owner's family name), and some sleeves and most back-of-kit patches are unsold or "
+      "unannounced. The [Opportunities](opportunities.qmd) page says which. Search or filter "
+      "below; every row links to its source.\n")
 print(raw_html(charts.sponsor_directory() or "<p>The dataset has no clubs yet.</p>"))
 ```
 

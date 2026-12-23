@@ -28,7 +28,9 @@ from plotly.subplots import make_subplots
 
 DB_PATH = Path(__file__).resolve().parent.parent / "tracker.duckdb"
 
-SERIES = ["#257de0", "#f47230", "#00b894"]   # categorical slots 1-3: blue, orange, aqua
+SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600"]   # categorical slots 1-4: blue, orange, aqua, yellow
+# Slot 4 (yellow) is below 3:1 contrast on white: charts that use it keep a
+# legend and a "View data" table (the palette's relief rule).
 NEGATIVE = "#ec4647"                          # diverging pole opposite blue
 TEXT = "#191919"
 TEXT_2 = "#666666"
@@ -150,7 +152,9 @@ def sponsor_directory() -> str | None:
                front_of_kit_brand, front_of_kit_category,
                sleeve_brand, sleeve_category,
                stadium_brand, stadium_category, stadium_sold_by,
-               front_of_kit_source, sleeve_source, stadium_source, date_checked
+               back_of_kit_brand, back_of_kit_category,
+               front_of_kit_source, sleeve_source, stadium_source, back_of_kit_source,
+               date_checked
         FROM mart_sponsor_directory
         ORDER BY short_name
     """)
@@ -171,7 +175,7 @@ def sponsor_directory() -> str | None:
         badge = ("<span class='badge-venue' title='Naming rights sold by the venue owner, "
                  "not the club'>venue-sold</span>" if r.stadium_sold_by == "stadium_owner" else "")
         checked = f"{r.date_checked:%b %-d, %Y}" if pd.notna(r.date_checked) else ""
-        search = " ".join(str(x) for x in r[2:10] if isinstance(x, str)).lower()
+        search = " ".join(str(x) for x in r[2:12] if isinstance(x, str)).lower()
         rows.append(
             f"<tr data-conf='{escape(r.conference)}' data-search='{escape(search)}'>"
             f"<th scope='row'><span class='dir-club'>{escape(r.short_name)}</span>"
@@ -179,6 +183,7 @@ def sponsor_directory() -> str | None:
             f"{cell(r.front_of_kit_brand, r.front_of_kit_category, r.front_of_kit_source)}"
             f"{cell(r.sleeve_brand, r.sleeve_category, r.sleeve_source)}"
             f"{cell(r.stadium_brand, r.stadium_category, r.stadium_source, badge)}"
+            f"{cell(r.back_of_kit_brand, r.back_of_kit_category, r.back_of_kit_source)}"
             f"<td class='dir-checked'>{checked}</td></tr>")
 
     controls = (
@@ -193,13 +198,14 @@ def sponsor_directory() -> str | None:
     return (f"<div class='directory'>{controls}<div class='table-wrap'>"
             "<table class='table dir-table'><thead><tr><th scope='col'>Club</th>"
             "<th scope='col'>Front of kit</th><th scope='col'>Sleeve</th>"
-            "<th scope='col'>Stadium</th><th scope='col'>Last checked</th></tr></thead><tbody>"
+            "<th scope='col'>Stadium</th><th scope='col'>Back of kit</th>"
+            "<th scope='col'>Last checked</th></tr></thead><tbody>"
             + "".join(rows) + "</tbody></table></div></div>")
 
 
 # ---------------------------------------------------------------- charts ---
 
-ASSETS = ["Front-of-kit partner", "Sleeve partner", "Stadium naming rights"]
+ASSETS = ["Front-of-kit partner", "Sleeve partner", "Stadium naming rights", "Back-of-kit partner"]
 
 
 def category_landscape() -> Chart | None:
@@ -709,7 +715,7 @@ def brand_directory() -> str | None:
 
 
 # Sequential blue ramp (dataviz palette), one step per number of assets held.
-MAP_STEPS = ["#f1f1ef", "#6aabf1", "#1757ac", "#0e3d7e"]
+MAP_STEPS = ["#f1f1ef", "#84b9f3", "#338ced", "#1757ac", "#0e3d7e"]
 
 
 def market_map() -> Chart | None:
@@ -753,10 +759,11 @@ def market_map() -> Chart | None:
     return Chart(fig,
                  f"{first} is on {int(reach.iloc[0])} of {len(clubs)} clubs' kits or stadiums; "
                  f"{second.lower()} on {int(reach.iloc[1])}",
-                 "Which categories each club has sold its front of kit, sleeve and stadium name "
-                 "to. Darker cells hold more of the three assets. Hover for the brands",
+                 "Which categories each club has sold its front of kit, sleeve, stadium name "
+                 "and back of kit to. Darker cells hold more of the four assets. Hover for the brands",
                  note=("Blank means no tracked deal in that category, not that the club has no "
-                       "partner there: this dataset covers three assets, not every sponsorship."),
+                       "partner there: this chart covers four assets, not every sponsorship. "
+                       "The Opportunities page uses each club's full partner list."),
                  table=table)
 
 
@@ -814,6 +821,58 @@ def stadium_tenure() -> Chart | None:
                  table=table)
 
 
+def _brand_list(text: str | None, shown: int = 4) -> str:
+    if not isinstance(text, str) or not text:
+        return "no multi-club brand yet"
+    brands = text.split("; ")
+    more = f" and {len(brands) - shown} more" if len(brands) > shown else ""
+    return "; ".join(escape(b) for b in brands[:shown]) + more
+
+
+def profile_gaps(club_id: str, coverage: pd.DataFrame, roster_gaps: pd.DataFrame,
+                 tracked_gaps: pd.DataFrame) -> str:
+    """The open-category block of a club profile.
+
+    Clubs with a full partner page get the roster-based list (any partner
+    counts, league partners don't). Other clubs can't have a gap called, so
+    they get the older list built from the four tracked assets only.
+    """
+    cov = coverage.loc[club_id] if club_id in coverage.index else None
+    if cov is not None and cov["coverage"] == "partner_page":
+        g = roster_gaps[roster_gaps["club_id"] == club_id].head(5)
+        intro = (f"<p class='dir-cat'>From the club's full partner page "
+                 f"({int(cov['partners_listed'])} partners): categories where most clubs have a "
+                 "partner and this club has none we could find. Ranked by demand and metro size; "
+                 "see <a href='opportunities.html'>Opportunities</a>.</p>")
+        if g.empty:
+            return ("<h4 class='pp-h'>Open categories</h4>" + intro
+                    + "<p>None: the club has a partner in every category that 3+ other clubs sell.</p>")
+        items = []
+        for r in g.itertuples():
+            check = (" · <em>check unclear partner names first</em>"
+                     if r.pair_confidence != "no unclear partners" else "")
+            items.append(f"<li><strong>{escape(r.category_name)}</strong> "
+                         f"<span class='dir-cat'>{int(r.clubs_with_partner)} of "
+                         f"{int(r.clubs_covered)} clubs have one · score {int(r.opportunity_score)}"
+                         f"{check} · e.g. {_brand_list(r.lookalike_brands)}</span></li>")
+        return ("<h4 class='pp-h'>Open categories</h4>" + intro
+                + f"<ul class='gap-list'>{''.join(items)}</ul>")
+
+    g = tracked_gaps[tracked_gaps["club_id"] == club_id].head(5)
+    why = ("this club publishes no full partner list" if cov is None or cov["coverage"] == "none"
+           else "we found only this club's partnership announcements, not a full list")
+    if g.empty:
+        return ""
+    items = [f"<li><strong>{escape(r.category_name)}</strong> "
+             f"<span class='dir-cat'>{int(r.clubs_buying)} clubs buy it · e.g. "
+             f"{_brand_list(r.lookalike_brands)}</span></li>" for r in g.itertuples()]
+    return ("<h4 class='pp-h'>Open categories to research</h4>"
+            f"<p class='dir-cat'>Gaps can't be confirmed here: {why}. Instead, categories at "
+            "least 3 other clubs sold a kit or stadium asset to, with none at this club. A research "
+            "list, not a claim the club has no partner there.</p>"
+            f"<ul class='gap-list'>{''.join(items)}</ul>")
+
+
 def club_profiles(default_club: str = "STL") -> str | None:
     """One profile block per club; the page's picker shows one at a time."""
     clubs = query("SELECT club_id, short_name, club_name, conference, city FROM dim_club "
@@ -840,6 +899,14 @@ def club_profiles(default_club: str = "STL") -> str | None:
         SELECT club_id, category_name, clubs_buying, lookalike_brands
         FROM mart_category_whitespace ORDER BY clubs_buying DESC, category_name
     """)
+    roster_gaps = query("""
+        SELECT club_id, category_name, clubs_with_partner, clubs_covered,
+               opportunity_score, lookalike_brands, pair_confidence
+        FROM mart_whitespace_opportunities
+        ORDER BY opportunity_score DESC, category_name
+    """)
+    coverage = query("SELECT club_id, coverage, partners_listed FROM stg_roster_sources"
+                     ).set_index("club_id")
     tests = sponsor_match_day_tests()
     portfolio = query("SELECT brand_name, avg_daily_views_28d FROM mart_brand_portfolio")
     views = dict(zip(portfolio["brand_name"], portfolio["avg_daily_views_28d"]))
@@ -864,7 +931,9 @@ def club_profiles(default_club: str = "STL") -> str | None:
                                 d["front_of_kit_source"])
                         + partner("Sleeve", d["sleeve_brand"], d["sleeve_category"], d["sleeve_source"])
                         + partner("Stadium", d["stadium_brand"], d["stadium_category"],
-                                  d["stadium_source"], venue))
+                                  d["stadium_source"], venue)
+                        + partner("Back of kit", d["back_of_kit_brand"], d["back_of_kit_category"],
+                                  d["back_of_kit_source"]))
         stats = []
         if c.club_id in lift.index:
             l = lift.loc[c.club_id]
@@ -880,23 +949,7 @@ def club_profiles(default_club: str = "STL") -> str | None:
             stats.append((pct(best["median_excess_lift"]), "Best sponsor match-day bump",
                           f"{best['brand_name']} · "
                           + ("reliable" if best["group"] == "Reliably higher" else "within chance")))
-        g = gaps[gaps["club_id"] == c.club_id].head(5)
-        if len(g):
-            items = []
-            for r in g.itertuples():
-                brands = r.lookalike_brands.split("; ")
-                shown = "; ".join(escape(b) for b in brands[:4])
-                more = f" and {len(brands) - 4} more" if len(brands) > 4 else ""
-                items.append(f"<li><strong>{escape(r.category_name)}</strong> "
-                             f"<span class='dir-cat'>{int(r.clubs_buying)} clubs buy it · "
-                             f"e.g. {shown}{more}</span></li>")
-            gap_html = ("<h4 class='pp-h'>Open categories to research</h4>"
-                        "<p class='dir-cat'>Categories at least 3 other clubs sold a tracked asset "
-                        "to, with none at this club, and who buys them elsewhere. A research list, "
-                        "not a claim the club has no partner there.</p>"
-                        f"<ul class='gap-list'>{''.join(items)}</ul>")
-        else:
-            gap_html = ""
+        gap_html = profile_gaps(c.club_id, coverage, roster_gaps, gaps)
         hidden = "" if c.club_id == default_club else " hidden"
         blocks.append(
             f"<section class='profile' data-club='{c.club_id}'{hidden}>"
@@ -912,6 +965,263 @@ def club_profiles(default_club: str = "STL") -> str | None:
 
 
 
+# ----------------------------------------------------------- opportunities ---
+
+def money(x) -> str:
+    """$1.6M / $600K, for rate-card figures."""
+    if x is None or pd.isna(x):
+        return ""
+    x = float(x)
+    return f"${x / 1e6:.1f}M".replace(".0M", "M") if x >= 1e6 else f"${x / 1e3:.0f}K"
+
+
+def money_range(lo, hi) -> str:
+    if hi is None or pd.isna(hi):
+        return f"more than {money(lo)}"
+    return money(lo) if float(lo) == float(hi) else f"{money(lo)}–{money(hi)}"
+
+
+INVENTORY_GROUPS = [   # (label, color): status first, then who could sell it
+    ("Sold", SERIES[0]),
+    ("Unsold, club can sell", SERIES[1]),
+    ("Unsold, venue owner sells", SERIES[2]),
+    ("Unknown", MUTED),
+]
+
+
+def inventory_status() -> Chart | None:
+    """Stacked bars: for each asset, how many of the 30 clubs have it sold,
+    unsold (by who could sell it) or unknown."""
+    df = query("""
+        SELECT asset_id, asset_name, status, seller, COUNT(*) AS clubs,
+               STRING_AGG(short_name, ', ' ORDER BY short_name) AS club_list
+        FROM mart_asset_inventory
+        GROUP BY ALL
+    """)
+    if df.empty:
+        return None
+    df["group"] = df.apply(lambda r: "Sold" if r.status == "sold" else "Unknown"
+                           if r.status == "unknown" else "Unsold, venue owner sells"
+                           if r.seller == "stadium_owner" else "Unsold, club can sell", axis=1)
+    g = (df.groupby(["asset_name", "group"])
+           .agg(clubs=("clubs", "sum"), club_list=("club_list", ", ".join)).reset_index())
+    order = [a for a in reversed(ASSETS) if a in set(g["asset_name"])]   # first asset on top
+    n_clubs = int(g[g["asset_name"] == order[0]]["clubs"].sum())
+
+    fig = go.Figure()
+    for label, color in INVENTORY_GROUPS:
+        part = g[g["group"] == label].set_index("asset_name").reindex(order)
+        if part["clubs"].isna().all():
+            continue
+        fig.add_bar(y=order, x=part["clubs"].fillna(0), name=label, orientation="h",
+                    marker={"color": color, "line": {"color": SURFACE, "width": 2},
+                            "cornerradius": 3},
+                    customdata=part[["club_list"]].fillna("none"),
+                    hovertemplate="<b>%{y}</b><br>" + label
+                                  + ": %{x} clubs<br>%{customdata[0]}<extra></extra>")
+    fig.update_layout(barmode="stack", hovermode="closest", legend_traceorder="normal")
+    fig.update_xaxes(range=[0, n_clubs], dtick=5)
+    fig.update_yaxes(showgrid=False)
+    _style(fig, 300)
+
+    sold = g[g["group"] == "Sold"].set_index("asset_name")["clubs"]
+    back = int(sold.get("Back-of-kit partner", 0))
+    club_open = int(g[g["group"] == "Unsold, club can sell"]["clubs"].sum())
+    table = (g.pivot_table(index="asset_name", columns="group", values="clubs", aggfunc="sum",
+                           fill_value=0)
+             .reindex(index=list(reversed(order)),
+                      columns=[l for l, _ in INVENTORY_GROUPS], fill_value=0)
+             .reset_index().rename(columns={"asset_name": "Asset"}))
+    return Chart(fig,
+                 f"Every front of kit is sold; only {back} of {n_clubs} back-of-kit patches are "
+                 f"announced, and {club_open} other assets are confirmed unsold and the club's to sell",
+                 f"Status of each tracked asset across the {n_clubs} clubs today",
+                 note=("Unknown means no announcement found and no source saying it is unsold, not "
+                       "that it is available. Venue-owner assets (e.g. Soldier Field, BC Place) "
+                       "aren't the club's to sell."),
+                 table=table)
+
+
+def category_penetration() -> Chart | None:
+    """Bars: share of clubs (full partner lists only) with a club-level
+    partner in each category."""
+    df = query("""
+        SELECT category_name, clubs_with_partner, clubs_covered, penetration,
+               distinct_club_brands, multi_club_brands, league_partners
+        FROM mart_category_penetration
+        ORDER BY penetration, category_name DESC
+    """)
+    if df.empty:
+        return None
+    covered = int(df["clubs_covered"].iloc[0])
+    fig = go.Figure(go.Bar(
+        y=df["category_name"], x=df["clubs_with_partner"], orientation="h",
+        marker={"color": SERIES[0], "cornerradius": 3},
+        customdata=df[["clubs_covered", "distinct_club_brands", "multi_club_brands",
+                       "league_partners"]].fillna("none"),
+        hovertemplate=("<b>%{y}</b><br>%{x} of %{customdata[0]} clubs have a club-level partner"
+                       "<br>%{customdata[1]} distinct brands"
+                       "<br>At 2+ clubs: %{customdata[2]}"
+                       "<br>League partners (not counted): %{customdata[3]}<extra></extra>")))
+    fig.update_xaxes(range=[0, covered], dtick=5)
+    fig.update_yaxes(showgrid=False)
+    _style(fig, max(380, 24 * len(df) + 70))
+
+    low = df.iloc[0]
+    full = df[df["clubs_with_partner"] == covered]["category_name"].tolist()
+    table = (df.sort_values("penetration", ascending=False)
+             .assign(share=lambda t: (t["penetration"] * 100).round().astype(int).astype(str) + "%")
+             [["category_name", "clubs_with_partner", "share", "distinct_club_brands",
+               "multi_club_brands", "league_partners"]]
+             .rename(columns={"category_name": "Category", "clubs_with_partner": "Clubs",
+                              "share": "Share", "distinct_club_brands": "Brands",
+                              "multi_club_brands": "At 2+ clubs",
+                              "league_partners": "League partners (not counted)"}))
+    title = (f"{low.category_name} is the emptiest category: {int(low.clubs_with_partner)} of "
+             f"{covered} clubs have a partner in it"
+             + (f"; every club has one in {full[0].lower()}" if len(full) == 1 else ""))
+    return Chart(fig, title,
+                 f"Clubs with at least one club-level partner in the category, of the {covered} "
+                 "clubs that publish a full partner list",
+                 note=("League-wide partners (MLS's own list, e.g. Coca-Cola, Audi) are left out: "
+                       "they appear on club pages through the league deal. Having a partner is not "
+                       "exclusivity; many clubs carry several in one category."),
+                 table=table)
+
+
+def whitespace_table(limit: int = 40) -> str | None:
+    """Filterable table of open club x category pairs, highest score first."""
+    df = query(f"""
+        SELECT short_name, category_name, clubs_with_partner, clubs_covered, demand,
+               market_name, population, market_size, opportunity_score, score_basis,
+               pair_confidence, uncategorised_partners, uncategorised_partner_names,
+               lookalike_brands
+        FROM mart_whitespace_opportunities
+        ORDER BY opportunity_score DESC, demand DESC, short_name
+        LIMIT {int(limit)}
+    """)
+    if df.empty:
+        return None
+    rows = []
+    for r in df.itertuples():
+        clear = r.pair_confidence == "no unclear partners"
+        flag = ("<span class='dir-cat'>no unclear partner names</span>" if clear else
+                f"<span class='dir-cat' title='{escape(r.uncategorised_partner_names or '')}'>"
+                f"check {int(r.uncategorised_partners)} unclear partner name"
+                f"{'s' if r.uncategorised_partners != 1 else ''} first</span>")
+        pop = f"{r.population / 1e6:.1f}M" if pd.notna(r.population) else "n/a"
+        search = f"{r.short_name} {r.category_name} {r.market_name} {r.lookalike_brands or ''}".lower()
+        rows.append(
+            f"<tr data-conf='{'clear' if clear else 'check'}' data-search='{escape(search)}'>"
+            f"<th scope='row'><span class='dir-club'>{escape(r.short_name)}</span>"
+            f"<span class='dir-cat'>{escape(r.market_name)} · {pop}</span></th>"
+            f"<td><span class='dir-brand'>{escape(r.category_name)}</span>{flag}</td>"
+            f"<td class='num'>{int(r.clubs_with_partner)} of {int(r.clubs_covered)}</td>"
+            f"<td class='num'>{int(r.opportunity_score)}</td>"
+            f"<td><span class='dir-cat'>{_brand_list(r.lookalike_brands, 3)}</span></td></tr>")
+    controls = (
+        "<div class='dir-controls' role='search'>"
+        "<input type='search' class='form-control dir-search' placeholder='Search clubs, "
+        "categories or brands' aria-label='Search open categories'>"
+        "<div class='seg' role='group' aria-label='Confidence'>"
+        "<button type='button' class='seg-btn active' data-conf=''>All</button>"
+        "<button type='button' class='seg-btn' data-conf='clear'>No unclear names</button></div>"
+        "<span class='dir-count' aria-live='polite' data-noun='open pairs'></span></div>")
+    return (f"<div class='directory'>{controls}<div class='table-wrap'>"
+            "<table class='table dir-table'><thead><tr><th scope='col'>Club</th>"
+            "<th scope='col'>Open category</th>"
+            "<th scope='col' class='num' title='Clubs with a club-level partner in the category'>"
+            "Clubs with one</th>"
+            "<th scope='col' class='num' title='0.6 x demand + 0.4 x metro-size rank, 0-100'>Score</th>"
+            "<th scope='col'>Proven MLS buyers elsewhere</th></tr></thead><tbody>"
+            + "".join(rows) + "</tbody></table></div></div>")
+
+
+def open_inventory_table() -> str | None:
+    """Every unsold or unknown asset, with who could sell it and a sourced
+    benchmark range."""
+    df = query("""
+        SELECT short_name, asset_name, status, club_can_sell, market_name, population,
+               benchmark_label, benchmark_low_usd_per_year AS lo,
+               benchmark_high_usd_per_year AS hi, benchmark_basis, benchmark_publisher,
+               benchmark_source_url, status_source_url
+        FROM mart_open_inventory
+        WHERE status = 'unsold'
+        ORDER BY club_can_sell DESC, asset_name, population DESC
+    """)
+    if df.empty:
+        return None
+    rows = []
+    for r in df.itertuples():
+        if r.club_can_sell:
+            bench = (f"{money_range(r.lo, r.hi)} a year "
+                     f"<a class='dir-src' href='{escape(r.benchmark_source_url)}' rel='noopener' "
+                     f"aria-label='Benchmark source'>↗</a>"
+                     f"<span class='dir-cat'>{escape(r.benchmark_basis)} · "
+                     f"{escape(r.benchmark_label)} ({escape(r.benchmark_publisher)})</span>")
+        else:
+            bench = "<span class='dir-cat'>Venue owner sells it; not the club's to price</span>"
+        src = (f" <a class='dir-src' href='{escape(r.status_source_url)}' rel='noopener' "
+               "aria-label='Source for the status'>↗</a>" if isinstance(r.status_source_url, str) else "")
+        rows.append(f"<tr><th scope='row'><span class='dir-club'>{escape(r.short_name)}</span>"
+                    f"<span class='dir-cat'>{escape(r.market_name)}</span></th>"
+                    f"<td>{escape(r.asset_name)}{src}</td><td>{bench}</td></tr>")
+    return ("<div class='table-wrap'><table class='table dir-table'><thead><tr>"
+            "<th scope='col'>Club</th><th scope='col'>Unsold asset</th>"
+            "<th scope='col'>Benchmark (not a price)</th></tr></thead><tbody>"
+            + "".join(rows) + "</tbody></table></div>")
+
+
+def rate_card_table() -> str | None:
+    df = query("""
+        SELECT asset_name, scope, club_short_name, brand_name, tier, basis,
+               low_usd_per_year AS lo, high_usd_per_year AS hi, value_note,
+               publisher, cited_source, source_url, published_date
+        FROM mart_rate_card
+        ORDER BY asset_name, CASE basis WHEN 'reported' THEN 0 ELSE 1 END, lo DESC
+    """)
+    if df.empty:
+        return None
+    scope_label = {"deal": "One deal", "club_tier": "Club tier", "league_average": "League average",
+                   "league_new_deals": "New deals, average", "league_range": "League range"}
+    rows = []
+    for r in df.itertuples():
+        who = (f"{r.club_short_name} · {r.brand_name}" if r.scope == "deal"
+               else r.tier if isinstance(r.tier, str) else scope_label.get(r.scope, r.scope))
+        via = (f"{r.publisher}, citing {r.cited_source}" if r.cited_source and r.cited_source != r.publisher
+               else r.publisher)
+        date = f"{r.published_date:%b %Y}" if pd.notna(r.published_date) else ""
+        rows.append(f"<tr><th scope='row'>{escape(r.asset_name)}</th>"
+                    f"<td>{escape(who)}</td>"
+                    f"<td class='num'>{money_range(r.lo, r.hi)}</td>"
+                    f"<td>{escape(r.basis)}</td>"
+                    f"<td><span class='dir-cat'>{escape(r.value_note)}</span></td>"
+                    f"<td><a href='{escape(r.source_url)}' rel='noopener'>{escape(via)}</a>"
+                    f"<span class='dir-cat'>{date}</span></td></tr>")
+    return ("<div class='table-wrap'><table class='table dir-table'><thead><tr>"
+            "<th scope='col'>Asset</th><th scope='col'>Applies to</th>"
+            "<th scope='col' class='num'>Per year</th><th scope='col'>Basis</th>"
+            "<th scope='col'>In the source's words</th><th scope='col'>Source</th>"
+            "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>")
+
+
+# Set to the Tableau Public share URL once the dashboard is published
+# (docs/TABLEAU_GUIDE.md, step 7). Empty = the page shows a placeholder.
+TABLEAU_VIZ_URL = ""
+
+
+def tableau_embed(url: str = TABLEAU_VIZ_URL) -> str:
+    """Tableau Public embed with its web component, or a placeholder."""
+    if not url:
+        return ("<div class='viz-card viz-empty'>The interactive Tableau dashboard will appear "
+                "here once it is published. Until then, every table on this page is also "
+                "downloadable as CSV (see below).</div>")
+    return ("<script type='module' src='https://public.tableau.com/javascripts/api/"
+            "tableau.embedding.3.latest.min.js'></script>"
+            f"<div class='viz-card'><tableau-viz src='{escape(url)}' toolbar='bottom' "
+            "hide-tabs device='default' style='width:100%;min-height:720px'></tableau-viz></div>")
+
+
 if __name__ == "__main__":
     out = Path(__file__).resolve().parent / "_preview"
     out.mkdir(exist_ok=True)
@@ -921,7 +1231,8 @@ if __name__ == "__main__":
               ("match_lift", club_match_lift()), ("result", lift_by_result()),
               ("season", attention_by_season()), ("sponsor", sponsor_match_day()),
               ("weekend", weekend_effect()), ("market_map", market_map()),
-              ("tenure", stadium_tenure())]
+              ("tenure", stadium_tenure()), ("inventory", inventory_status()),
+              ("penetration", category_penetration())]
     for name, chart in charts:
         if chart is not None:
             chart.fig.update_layout(title=chart.title)

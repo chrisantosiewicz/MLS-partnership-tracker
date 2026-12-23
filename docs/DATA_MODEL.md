@@ -178,7 +178,7 @@ flowchart LR
 | `mart_match_day_lift` | One row per club per match | How far a club's pageviews rise on match day (`attention_date_utc` = UTC date two hours after kickoff) |
 | `mart_category_share` | One row per asset per category | Which categories buy each asset, among current deals |
 | `mart_club_sponsor_attention` | One row per club | Attention its current sponsor brands get, last 28 days |
-| `mart_sponsor_directory` | One row per club (all 30) | Current front-of-kit, sleeve and stadium partners, with a source per asset |
+| `mart_sponsor_directory` | One row per club (all 30) | Current front-of-kit, sleeve, stadium and back-of-kit partners, with a source per asset |
 | `mart_club_match_lift` | One row per club per season | Median match-day lift, home and away |
 | `mart_lift_by_result` | One row per result per venue | Median lift after a win, draw or loss |
 | `mart_attention_by_season` | One row per club per year | Average daily views over a like-for-like calendar window, vs last year |
@@ -188,6 +188,18 @@ flowchart LR
 | `mart_club_category_map` | One row per club per category held | Which categories each club sold its tracked assets to |
 | `mart_category_whitespace` | One row per club per open category | Categories 3+ other clubs sell that this club doesn't, with lookalike brands |
 | `mart_stadium_naming_tenure` | One row per current stadium name | First season and seasons held |
+| `mart_asset_inventory` | One row per club per asset (120) | Sold, unsold (and who could sell it) or unknown |
+| `mart_club_category_presence` | One row per club per category (600) | Has a club-level partner (roster or deal): TRUE, FALSE, or NULL where the club publishes no full list |
+| `mart_category_penetration` | One row per category | Share of full-list clubs with a club-level partner; multi-club brands; league partners |
+| `mart_whitespace_opportunities` | One row per open club per category | Demand, metro size, opportunity score, lookalike brands, unclear-partner flag |
+| `mart_rate_card` | One row per published dollar figure | Reported deal values and analyst estimates, with basis and source |
+| `mart_open_inventory` | One row per unsold or unknown club per asset | Who can sell it and a sourced benchmark range |
+
+New inputs behind them (Dec 4): `stg_asset_status`, `stg_official_partners`,
+`dim_roster_brand`, `stg_roster_sources`, `dim_market`,
+`stg_market_population` (from `data/raw/market_population.csv`),
+`stg_rate_card`, `stg_rate_card_tiers`. `python/export_tableau.py` writes
+the sponsorship marts to `site/data/*.csv` for the Tableau dashboard.
 
 Pageviews are a proxy for public attention, never sponsor value.
 

@@ -1,0 +1,31 @@
+club_id,coverage,source_url,date_checked,partners_listed,notes
+ATL,partner_page,https://www.atlutd.com/club/club-partners,2026-12-04,71,
+AUS,partner_page,https://www.austinfc.com/club/corporate-partners,2026-12-04,78,
+CHI,partner_page,https://www.chicagofirefc.com/club/partners,2026-12-04,89,
+CIN,partner_page,https://www.fccincinnati.com/partnerships/,2026-12-04,74,
+CLB,partner_page,https://www.columbuscrew.com/club/partners,2026-12-04,86,
+CLT,announcements,https://www.charlottefootballclub.com/news/topics/partners/,2026-12-04,20,"Partnership news page: headlines without dates, so some deals may have ended. Not a complete list"
+COL,partner_page,https://www.coloradorapids.com/corporate-partners,2026-12-04,34,
+DAL,partner_page,https://www.fcdallas.com/club/partners,2026-12-04,48,
+DC,partner_page,https://www.dcunited.com/club/partners,2026-12-04,50,
+HOU,partner_page,https://www.houstondynamofc.com/club/partners/houston-dynamo-partners,2026-12-04,35,
+LA,partner_page,https://www.lagalaxy.com/club/partners,2026-12-04,44,
+LAFC,partner_page,https://www.lafc.com/club/partners,2026-12-04,69,
+MIA,partner_page,https://www.intermiamicf.com/club/partners,2026-12-04,33,
+MIN,partner_page,https://www.mnufc.com/club/partners,2026-12-04,52,
+MTL,partner_page,https://www.cfmontreal.com/club/partenaires-corporatifs,2026-12-04,47,
+NE,none,,2026-12-04,0,"revolutionsoccer.net has no partner list page; announcements only, not yet collected"
+NSH,partner_page,https://www.nashvillesc.com/club/partners/,2026-12-04,52,
+NYC,partner_page,https://www.newyorkcityfc.com/team/partnerships,2026-12-04,51,
+ORL,partner_page,https://www.orlandocitysc.com/club/partners,2026-12-04,51,
+PHI,partner_page,https://www.philadelphiaunion.com/club/partners,2026-12-04,93,
+POR,none,,2026-12-04,0,"timbers.com/corporate-partnerships shows 2 logos; announcements only, not yet collected"
+RBNY,partner_page,https://www.newyorkredbulls.com/partners/,2026-12-04,39,
+RSL,partner_page,https://www.rsl.com/club/partners,2026-12-04,52,
+SD,partner_page,https://www.sandiegofc.com/club/partners,2026-12-04,53,
+SEA,partner_page,https://www.soundersfc.com/club-partners,2026-12-04,32,
+SJ,partner_page,https://www.sjearthquakes.com/club/partners,2026-12-04,66,
+SKC,announcements,https://www.sportingkc.com/news/topics/partnerships/,2026-12-04,8,"Partnership news page: headlines without dates, so some deals may have ended. Not a complete list"
+STL,none,,2026-12-04,0,"stlcitysc.com has no partner list page; announcements only, not yet collected"
+TOR,none,,2026-12-04,0,partners.mlse.com is a sales site; torontofc.ca announcements not yet collected
+VAN,none,,2026-12-04,0,whitecapsfc.com/club/partnerships is a sales page; announcements not yet collected
